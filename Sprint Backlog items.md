@@ -1,15 +1,42 @@
-##     Sprint Backlog items
+##     Sprint Backlog items - MU88 Parcel
 
-| Sprint | Analysis Task           | Tasks                    | Owner        | Status      | Estimated effort | Day 1 | Day 2 | Day 3 | Day 4 | Day 5 | Day 6 | Day 7 | Day 8 | Day 9 | Day 10 | Day 11 | Day 12 | Day 13 | Day 14 | Day 15 |
-|--------|-------------------------|--------------------------|--------------|-------------|------------------|-------|-------|-------|-------|-------|-------|-------|-------|-------|--------|--------|--------|--------|--------|--------|
-| 1      | Project Management      | GitHub settings          | student name | Completed   | 5                | 5     | 0     | 0     | 0     | 0     | 0     | 0     | 0     | 0     | 0      | 0      | 0      | 0      | 0      | 0      |
-| 1      |                         | Scrum process            | student name | Completed   | 15               | 12    | 3     | 0     | 0     | 0     | 0     | 0     | 0     | 0     | 0      | 0      | 0      | 0      | 0      | 0      |
-| 2      | Data Preprocessing      | Preprocess               | student name | Completed   | 5                | 0     | 5     | 0     | 0     | 0     | 0     | 0     | 0     | 0     | 0      | 0      | 0      | 0      | 0      | 0      |
-| 2      |                         | Transformation           | student name | Completed   | 5                | 0     | 1     | 3     | 1     | 0     | 0     | 0     | 0     | 0     | 0      | 0      | 0      | 0      | 0      | 0      |
-| 3      | Data Basic Analysis     | Data Aggregation         |student name  | Completed   | 5                | 5     | 0     | 0     | 0     | 0     | 0     | 0     | 0     | 2     | 3      | 0      | 0      | 0      | 0      | 0      |
-| 3      |                         | Data visualization       | student name | Completed   | 15               | 10    | 5     | 0     | 0     | 0     | 0     | 0     | 0     | 0     | 0      | 2      | 0      | 0      | 0      | 0      |
-| 4      | Advanced Data Modelling | Decision tree            | student name | Completed   | 10               | 0     | 0     | 5     | 5     | 0     | 0     | 0     | 0     | 0     | 0      | 0      | 8      | 6      | 0      | 0      |
-| 4      |                         | Cluster analysis         | student name | Completed   | 5                | 0     | 0     | 0     | 5     | 0     | 0     | 0     | 0     | 0     | 0      | 0      | 0      | 0      | 4      | 0      |
-| 4      |                         | New customer prediction  | student name | Completed   | 20               | 0     | 0     | 0     | 5     | 12    | 3     | 0     | 0     | 0     | 0      | 0      | 0      | 0 | 0  | 0      |
-| 5      | Evaluation and Answers  | Business problem solving | student name | Completed   | 20     |         | 0     | 0     | 0     | 0     | 0     | 0     | 0     | 0     | 0     | 0.5    | 2      | 4      | 4 | 0      | 8  |
-| 6      | Report Writing          | Report integration       | student name | Completed   | 20               | 0     | 0     | 0     | 0     | 0     | 0     | 0     | 0     | 0     | 1      | 0      | 3      | 1      | 11     | 4      |
+## Sprint 1 (Sep 22 - Oct 6)
+
+| Sprint   |  Analysis Task  |                        Tasks                     |      Owner      | Status | Estimated effort |
+|----------|-----------------|--------------------------------------------------|-----------------|--------|------------------|
+| Sprint 1 |  Requirements   | Write requirements document and Use Case Diagram | [member]        | To Do  |                  |
+| Sprint 1 | Software Design | Create Class Diagram and Sequence Diagram        | [member]        | To Do  |                  |
+| Sprint 1 |     Database    | Design ER diagram and create tables in Oracle    | [Chen Wong Wai] | To Do  |                  |
+| Sprint 1 |  Implementation | Set up Spring Boot project structure             | [member]        | To Do  |                  |
+| Sprint 1 |  Implementation | Build frontend page skeleton (HTML/CSS/JS)       | [member]        | To Do  |                  |
+| Sprint 1 |  Documentation  | Set up GitHub repository and Google Doc          | [Chen Wong Wai] | Done   |     0.5h         |
+
+## Sprint 2 (Oct 7 - Oct 20)
+
+| Sprint   |  Analysis Task  |                        Tasks                     |      Owner      | Status | Estimated effort |
+|----------|-----------------|--------------------------------------------------|-----------------|--------|------------------|
+| Sprint 2 | Implementation  | Implement user login and registration            | [member]        | To Do  |                  |
+| Sprint 2 | Implementation  | Develop "My Parcels" page                        | [member]        | To Do  |                  |
+| Sprint 2 | Implementation  | Implement parcel inbound registration            | [member]        | To Do  |                  |
+| Sprint 2 | Implementation  | Build supervisor dashboard                       | [member]        | To Do  |                  |
+| Sprint 2 | Testing         | Write test cases for login and parcel query      | [member]        | To Do  |                  |
+
+## Sprint 3 (Oct 21 - Nov 3)
+
+| Sprint   |  Analysis Task  |                        Tasks                     |      Owner      | Status | Estimated effort |
+|----------|-----------------|--------------------------------------------------|-----------------|--------|------------------|
+| Sprint 3 | Implementation  | Implement pickup appointment feature             | [member]        | To Do  |                  |
+| Sprint 3 | Implementation  | Build pickup appointment page                    | [member]        | To Do  |                  |
+| Sprint 3 | Implementation  | Implement pickup verification                    | [member]        | To Do  |                  |
+| Sprint 3 | Implementation  | Add confetti celebration animation               | [member]        | To Do  |                  |
+| Sprint 3 | Documentation   | Write API documentation                          | [member]        | To Do  |                  |
+| Sprint 3 | Testing         | Prepare testing document                         | [member]        | To Do  |                  |
+
+## Sprint 4 (Nov 4 - Nov 17)
+
+| Sprint   |  Analysis Task  |                        Tasks                     |      Owner      | Status | Estimated effort |
+|----------|-----------------|--------------------------------------------------|-----------------|--------|------------------|
+| Sprint 4 | Testing         | Integration testing and bug fixing               | [member]        | To Do  |                  |
+| Sprint 4 | Evolution       | Write software evolution section                 | [member]        | To Do  |                  |
+| Sprint 4 | Documentation   | Prepare final report                             | [member]        | To Do  |                  |
+| Sprint 4 | Documentation   | Prepare presentation slides                      | [member]        | To Do  |                  |
