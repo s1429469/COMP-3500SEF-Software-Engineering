@@ -1,0 +1,15 @@
+##     Sprint Backlog items
+
+| Sprint | Analysis Task           | Tasks                    | Owner        | Status      | Estimated effort | Day 1 | Day 2 | Day 3 | Day 4 | Day 5 | Day 6 | Day 7 | Day 8 | Day 9 | Day 10 | Day 11 | Day 12 | Day 13 | Day 14 | Day 15 |
+|--------|-------------------------|--------------------------|--------------|-------------|------------------|-------|-------|-------|-------|-------|-------|-------|-------|-------|--------|--------|--------|--------|--------|--------|
+| 1      | Project Management      | GitHub settings          | student name | Completed   | 5                | 5     | 0     | 0     | 0     | 0     | 0     | 0     | 0     | 0     | 0      | 0      | 0      | 0      | 0      | 0      |
+| 1      |                         | Scrum process            | student name | Completed   | 15               | 12    | 3     | 0     | 0     | 0     | 0     | 0     | 0     | 0     | 0      | 0      | 0      | 0      | 0      | 0      |
+| 2      | Data Preprocessing      | Preprocess               | student name | Completed   | 5                | 0     | 5     | 0     | 0     | 0     | 0     | 0     | 0     | 0     | 0      | 0      | 0      | 0      | 0      | 0      |
+| 2      |                         | Transformation           | student name | Completed   | 5                | 0     | 1     | 3     | 1     | 0     | 0     | 0     | 0     | 0     | 0      | 0      | 0      | 0      | 0      | 0      |
+| 3      | Data Basic Analysis     | Data Aggregation         |student name  | Completed   | 5                | 5     | 0     | 0     | 0     | 0     | 0     | 0     | 0     | 2     | 3      | 0      | 0      | 0      | 0      | 0      |
+| 3      |                         | Data visualization       | student name | Completed   | 15               | 10    | 5     | 0     | 0     | 0     | 0     | 0     | 0     | 0     | 0      | 2      | 0      | 0      | 0      | 0      |
+| 4      | Advanced Data Modelling | Decision tree            | student name | Completed   | 10               | 0     | 0     | 5     | 5     | 0     | 0     | 0     | 0     | 0     | 0      | 0      | 8      | 6      | 0      | 0      |
+| 4      |                         | Cluster analysis         | student name | Completed   | 5                | 0     | 0     | 0     | 5     | 0     | 0     | 0     | 0     | 0     | 0      | 0      | 0      | 0      | 4      | 0      |
+| 4      |                         | New customer prediction  | student name | Completed   | 20               | 0     | 0     | 0     | 5     | 12    | 3     | 0     | 0     | 0     | 0      | 0      | 0      | 0 | 0  | 0      |
+| 5      | Evaluation and Answers  | Business problem solving | student name | Completed   | 20     |         | 0     | 0     | 0     | 0     | 0     | 0     | 0     | 0     | 0     | 0.5    | 2      | 4      | 4 | 0      | 8  |
+| 6      | Report Writing          | Report integration       | student name | Completed   | 20               | 0     | 0     | 0     | 0     | 0     | 0     | 0     | 0     | 0     | 1      | 0      | 3      | 1      | 11     | 4      |
