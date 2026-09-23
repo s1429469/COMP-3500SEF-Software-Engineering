@@ -9,7 +9,7 @@
 | student name     | UI/UX Design                           | Class Diagram, Sequence Diagram, User Flow, prototype                                      |
 | student name     | Frontend Developer                     | HTML / CSS / JS, frontend implementation, UI screenshots                                   |
 | student name     | Backend Developer                      | Spring Boot + Java, API development, API documentation                                     |
-| student name     | Testing                                | Test cases, testing document, bug reporting                                                |
+| LI Lili           | Testing                                | Test cases, testing document, bug reporting                                                |
 | student name     | Software Evolution & Documentation     | Limitations, future improvements, report formatting                                        |
 
 ## Report Section Mapping
