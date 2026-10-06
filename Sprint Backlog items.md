@@ -15,20 +15,20 @@
 
 | Sprint   |  Analysis Task  |                        Tasks                     |      Owner      | Status | Estimated effort |
 |----------|-----------------|--------------------------------------------------|-----------------|--------|------------------|
-| Sprint 2 | Implementation  | Implement user login and registration            | [member]        | To Do  |                  |
+| Sprint 2 | Implementation  | Implement user login and registration            | [CHEN QIAOQIN]        | To Do  |                  |
 | Sprint 2 | Implementation  | Develop "My Parcels" page                        | [CHEN QIAOQIN]        | To Do  |                  |
 | Sprint 2 | Implementation  | Implement parcel inbound registration            | [member]        | To Do  |                  |
-| Sprint 2 | Implementation  | Build supervisor dashboard                       | [member]        | To Do  |                  |
+| Sprint 2 | Implementation  | Build supervisor dashboard                       | [CHEN QIAOQIN]        | To Do  |                  |
 | Sprint 2 | Testing         | Write test cases for login and parcel query      | [LI Lili]        | To Do  |       3           |
 
 ## Sprint 3 (Oct 21 - Nov 3)
 
 | Sprint   |  Analysis Task  |                        Tasks                     |      Owner      | Status | Estimated effort |
 |----------|-----------------|--------------------------------------------------|-----------------|--------|------------------|
-| Sprint 3 | Implementation  | Implement pickup appointment feature             | [member]        | To Do  |                  |
-| Sprint 3 | Implementation  | Build pickup appointment page                    | [member]        | To Do  |                  |
-| Sprint 3 | Implementation  | Implement pickup verification                    | [member]        | To Do  |                  |
-| Sprint 3 | Implementation  | Add confetti celebration animation               | [member]        | To Do  |                  |
+| Sprint 3 | Implementation  | Implement pickup appointment feature             | [CHEN QIAOQIN]        | To Do  |                  |
+| Sprint 3 | Implementation  | Build pickup appointment page                    | [CHEN QIAOQIN]        | To Do  |                  |
+| Sprint 3 | Implementation  | Implement pickup verification                    | [CHEN QIAOQIN]        | To Do  |                  |
+| Sprint 3 | Implementation  | Add confetti celebration animation               | [CHEN QIAOQIN]        | To Do  |                  |
 | Sprint 3 | Documentation   | Write API documentation                          | [member]        | To Do  |                  |
 | Sprint 3 | Testing         | Prepare testing document                         | [LI Lili]        | To Do  |                  |
 
@@ -36,7 +36,7 @@
 
 | Sprint   |  Analysis Task  |                        Tasks                     |      Owner      | Status | Estimated effort |
 |----------|-----------------|--------------------------------------------------|-----------------|--------|------------------|
-| Sprint 4 | Testing         | Integration testing and bug fixing               | [LI Lili]        | To Do  |                  |
+| Sprint 4 | Testing         | Integration testing and bug fixing               | [LI Lili][CHEN QIAOQIN]       | To Do  |                  |
 | Sprint 4 | Evolution       | Write software evolution section                 | [member]        | To Do  |                  |
 | Sprint 4 | Documentation   | Prepare final report                             | [member]        | To Do  |                  |
 | Sprint 4 | Documentation   | Prepare presentation slides                      | [member]        | To Do  |                  |
