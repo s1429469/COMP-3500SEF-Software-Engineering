@@ -6,20 +6,20 @@
 sequenceDiagram
     actor C as Customer
     participant App as Customer App
-    participant API as Backend API
+    participant API as Backend
     participant Email as Email Service
     participant DB as Database
 
-    C->>App: Enter email or select Google/WeChat
-    App->>API: POST /auth/register
+    C->>App: Enter email
+    App->>API: Register request
     API->>Email: Send OTP
     Email-->>C: OTP email
-    C->>App: Enter OTP and set password
-    App->>API: POST /auth/verify
+    C->>App: Enter OTP and password
+    App->>API: Verify OTP
     API->>DB: Create account
-    DB-->>API: OK
+    DB-->>API: Success
     API-->>App: Account created
-    App-->>C: Display home screen
+    App-->>C: Show home screen
 ```
 
 ## 2. Book Time Slot (UC-02)
@@ -28,26 +28,26 @@ sequenceDiagram
 sequenceDiagram
     actor C as Customer
     participant App as Customer App
-    participant API as Backend API
+    participant API as Backend
     participant DB as Database
     participant Email as Email Service
 
     C->>App: Open Book Pickup
-    App->>API: GET /slots?date=today
-    API->>DB: Query available slots
-    DB-->>API: Slot list with capacity
-    API-->>App: Display slots
+    App->>API: Request slot list
+    API->>DB: Query slots
+    DB-->>API: Slot list
+    API-->>App: Show slots
     C->>App: Select slot
-    App->>API: POST /slots/{id}/reserve
-    API->>DB: Lock slot for 5 min
+    App->>API: Reserve slot
+    API->>DB: Reserve slot
     DB-->>API: Reserved
     API-->>App: Slot reserved
     C->>App: Confirm booking
-    App->>API: POST /bookings
-    API->>DB: Persist booking
-    API->>API: Generate QR code
+    App->>API: Create booking
+    API->>DB: Save booking
+    API->>API: Create QR code
     API->>Email: Send confirmation
-    Email-->>C: Booking confirmation email
+    Email-->>C: Confirmation email
     API-->>App: Booking confirmed
     App-->>C: Show confirmation
 ```
@@ -58,24 +58,24 @@ sequenceDiagram
 sequenceDiagram
     actor C as Customer
     participant Staff as Staff Console
-    participant API as Backend API
+    participant API as Backend
     participant DB as Database
 
     C->>Staff: Show QR code
-    Staff->>API: POST /verify/qr
-    API->>DB: Validate QR token
-    DB-->>API: QR valid with linked parcels
-    API->>DB: Mark booking In Progress
-    API->>DB: Mark parcels Being Released
-    DB-->>API: OK
-    API-->>Staff: Display parcels to release
+    Staff->>API: Verify QR
+    API->>DB: Check QR
+    DB-->>API: QR valid
+    API->>DB: Update booking status
+    API->>DB: Update parcel status
+    DB-->>API: Success
+    API-->>Staff: Show parcels
     Staff->>C: Hand over parcels
-    C->>Staff: Confirm parcel barcodes
-    Staff->>API: POST /verify/handover
-    API->>DB: Mark parcels Released
-    API->>DB: Invalidate QR
+    C->>Staff: Confirm parcel
+    Staff->>API: Confirm handover
+    API->>DB: Update parcel status
+    API->>DB: Disable QR code
     API->>DB: Close booking
-    DB-->>API: OK
+    DB-->>API: Success
     API-->>Staff: Handover confirmed
     Staff-->>C: Pickup complete
 ```
@@ -86,22 +86,22 @@ sequenceDiagram
 sequenceDiagram
     actor S as Staff
     participant SC as Staff Console
-    participant API as Backend API
+    participant API as Backend
     participant DB as Database
     actor C as Customer
     participant Email as Email Service
 
-    S->>SC: Scan parcel barcode
-    SC->>API: GET /parcels?tracking={no}
+    S->>SC: Scan parcel
+    SC->>API: Check parcel
     API->>DB: Query parcel
     DB-->>API: Not found
     API-->>SC: New parcel
-    S->>SC: Enter sender and description
-    SC->>API: POST /parcels
-    API->>DB: Create parcel record
-    S->>SC: Assign shelf location
-    SC->>API: PUT /parcels/{id}/shelf
-    API->>DB: Update parcel status Ready
+    S->>SC: Enter parcel details
+    SC->>API: Register parcel
+    API->>DB: Save parcel
+    S->>SC: Assign shelf
+    SC->>API: Update shelf
+    API->>DB: Update parcel status
     API->>Email: Notify customer
     Email-->>C: Parcel ready email
     API-->>SC: Parcel registered
@@ -112,22 +112,22 @@ sequenceDiagram
 ```mermaid
 sequenceDiagram
     participant Sys as System
-    participant API as Backend API
+    participant API as Backend
     participant DB as Database
     actor S as Staff
     actor C as Customer
     participant Email as Email Service
 
-    Sys->>API: Check parcels over 72h
+    Sys->>API: Check overdue parcels
     API->>DB: Query overdue parcels
     DB-->>API: Overdue list
-    API->>DB: Flag as Overdue
+    API->>DB: Flag as overdue
     API-->>S: Show overdue list
-    S->>API: Attempt contact
+    S->>API: Contact customer
     API->>Email: Send overdue email
     Email-->>C: Overdue notification
-    C->>S: Confirms pickup
-    S->>API: Offer immediate slot
+    C->>S: Confirm pickup
+    S->>API: Offer slot
     API->>DB: Create booking
     API-->>S: Booking created
 ```
