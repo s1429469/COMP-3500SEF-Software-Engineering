@@ -19,7 +19,7 @@
 | Sprint 2 | Implementation  | Develop "My Parcels" page                        | [member]        | To Do  |                  |
 | Sprint 2 | Implementation  | Implement parcel inbound registration            | [member]        | To Do  |                  |
 | Sprint 2 | Implementation  | Build supervisor dashboard                       | [member]        | To Do  |                  |
-| Sprint 2 | Testing         | Write test cases for login and parcel query      | [member]        | To Do  |                  |
+| Sprint 2 | Testing         | Write test cases for login and parcel query      | [LI Lili]        | To Do  |       3           |
 
 ## Sprint 3 (Oct 21 - Nov 3)
 
@@ -30,13 +30,13 @@
 | Sprint 3 | Implementation  | Implement pickup verification                    | [member]        | To Do  |                  |
 | Sprint 3 | Implementation  | Add confetti celebration animation               | [member]        | To Do  |                  |
 | Sprint 3 | Documentation   | Write API documentation                          | [member]        | To Do  |                  |
-| Sprint 3 | Testing         | Prepare testing document                         | [member]        | To Do  |                  |
+| Sprint 3 | Testing         | Prepare testing document                         | [LI Lili]        | To Do  |                  |
 
 ## Sprint 4 (Nov 4 - Nov 17)
 
 | Sprint   |  Analysis Task  |                        Tasks                     |      Owner      | Status | Estimated effort |
 |----------|-----------------|--------------------------------------------------|-----------------|--------|------------------|
-| Sprint 4 | Testing         | Integration testing and bug fixing               | [member]        | To Do  |                  |
+| Sprint 4 | Testing         | Integration testing and bug fixing               | [LI Lili]        | To Do  |                  |
 | Sprint 4 | Evolution       | Write software evolution section                 | [member]        | To Do  |                  |
 | Sprint 4 | Documentation   | Prepare final report                             | [member]        | To Do  |                  |
 | Sprint 4 | Documentation   | Prepare presentation slides                      | [member]        | To Do  |                  |
