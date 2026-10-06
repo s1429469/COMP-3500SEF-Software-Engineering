@@ -1,0 +1,111 @@
+@startuml
+title MU88 Parcel - Sequence Diagrams
+
+participant "Customer" as C
+participant "Customer App" as App
+participant "Backend API" as API
+participant "Email Service" as Email
+database "Database" as DB
+
+C -> App: Enter email or select Google/WeChat
+App -> API: POST /auth/register
+API -> Email: Send OTP
+Email --> C: OTP email
+C -> App: Enter OTP and set password
+App -> API: POST /auth/verify
+API -> DB: Create account
+DB --> API: OK
+API --> App: Account created
+App --> C: Display home screen
+
+participant "Customer" as C2
+participant "Customer App" as App2
+participant "Backend API" as API2
+database "Database" as DB2
+participant "Email Service" as Email2
+
+C2 -> App2: Open Book Pickup
+App2 -> API2: GET /slots?date=today
+API2 -> DB2: Query available slots
+DB2 --> API2: Slot list with capacity
+API2 --> App2: Display slots
+C2 -> App2: Select slot
+App2 -> API2: POST /slots/{id}/reserve
+API2 -> DB2: Lock slot for 5 min
+DB2 --> API2: Reserved
+API2 --> App2: Slot reserved
+C2 -> App2: Confirm booking
+App2 -> API2: POST /bookings
+API2 -> DB2: Persist booking
+API2 -> API2: Generate QR code
+API2 -> Email2: Send confirmation
+Email2 --> C2: Booking confirmation email
+API2 --> App2: Booking confirmed
+App2 --> C2: Show confirmation
+
+participant "Customer" as C3
+participant "Staff Console" as Staff
+participant "Backend API" as API3
+database "Database" as DB3
+
+C3 -> Staff: Show QR code
+Staff -> API3: POST /verify/qr
+API3 -> DB3: Validate QR token
+DB3 --> API3: QR valid with linked parcels
+API3 -> DB3: Mark booking In Progress
+API3 -> DB3: Mark parcels Being Released
+DB3 --> API3: OK
+API3 --> Staff: Display parcels to release
+Staff -> C3: Hand over parcels
+C3 -> Staff: Confirm parcel barcodes
+Staff -> API3: POST /verify/handover
+API3 -> DB3: Mark parcels Released
+API3 -> DB3: Invalidate QR
+API3 -> DB3: Close booking
+DB3 --> API3: OK
+API3 --> Staff: Handover confirmed
+Staff --> C3: Pickup complete
+
+participant "Staff" as S4
+participant "Staff Console" as SC4
+participant "Backend API" as API4
+database "Database" as DB4
+participant "Customer" as C4
+participant "Email Service" as Email4
+
+S4 -> SC4: Scan parcel barcode
+SC4 -> API4: GET /parcels?tracking={no}
+API4 -> DB4: Query parcel
+DB4 --> API4: Not found
+API4 --> SC4: New parcel
+S4 -> SC4: Enter sender and description
+SC4 -> API4: POST /parcels
+API4 -> DB4: Create parcel record
+S4 -> SC4: Assign shelf location
+SC4 -> API4: PUT /parcels/{id}/shelf
+API4 -> DB4: Update parcel status Ready
+API4 -> Email4: Notify customer
+Email4 --> C4: Parcel ready email
+API4 --> SC4: Parcel registered
+
+participant "System" as Sys5
+participant "Backend API" as API5
+database "Database" as DB5
+participant "Staff" as S5
+participant "Customer" as C5
+participant "Email Service" as Email5
+
+Sys5 -> API5: Check parcels over 72h
+API5 -> DB5: Query overdue parcels
+DB5 --> API5: Overdue list
+API5 -> DB5: Flag as Overdue
+API5 --> S5: Show overdue list
+S5 -> API5: Attempt contact
+API5 -> Email5: Send overdue email
+Email5 --> C5: Overdue notification
+C5 --> S5: Confirms pickup
+S5 -> API5: Offer immediate slot
+API5 -> DB5: Create booking
+API5 --> S5: Booking created
+
+@enduml
