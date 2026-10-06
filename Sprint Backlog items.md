@@ -5,7 +5,7 @@
 | Sprint   |  Analysis Task  |                        Tasks                     |      Owner      | Status | Estimated effort |
 |----------|-----------------|--------------------------------------------------|-----------------|--------|------------------|
 | Sprint 1 |  Requirements   | Write requirements document and Use Case Diagram | [member]        | To Do  |                  |
-| Sprint 1 | Software Design | Create Class Diagram                             | [member]        | To Do  |                  |
+| Sprint 1 | Software Design | Create Class Diagram                             | [ChenSiWei]        | To Do  |                  |
 | Sprint 1 | Software Design | Create User Flow and Sequence Diagram            | [member]        | To Do  |                  |
 | Sprint 1 |     Database    | Design ER diagram and create tables in Oracle    | [Chen Wong Wai] | To Do  |                  |
 | Sprint 1 |  Implementation | Set up Spring Boot project structure             | [member]        | To Do  |                  |
