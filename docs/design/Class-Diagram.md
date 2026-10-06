@@ -1,4 +1,4 @@
-# MU88 Parcel - Class Diagram
+# MU88 Parcel - Class-Diagram
 
 ```mermaid
 classDiagram
