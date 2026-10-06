@@ -4,6 +4,8 @@
 **Version**: 1.0<br>
 **Date**: 2026-10-06
 
+
+
 ## 1. Introduction
 
 ### 1.1 Purpose
@@ -70,8 +72,8 @@ parcel traceability issues at small pickup stations.The system comprises three u
 | Parcel | Being Released | Included in an active pickup session; handover has not yet been confirmed. |
 | Parcel | In Storage | Moved from a pickup shelf to a recorded storage location; unavailable for self-service booking. |
 | Parcel | Released | Handover confirmed and timestamp recorded. |
-| Parcel | Overdue flag | Not handed over after 72 elapsed hours from first Ready. The flag can coexist with an open issue or storage status. |
-| Parcel | Release-blocked flag | An unresolved issue prevents ordinary booking and release until staff record a permitted resolution or exception. |
+| Parcel | Overdue flag | Not handed over after 72  hours from first Ready. The flag can coexist with an open issue or storage status. |
+| Parcel | Unmatched | A parcel that scan from the front desk but not yet linked to a customer account. |
 | Issue | Open → Under Investigation → Resolved → Closed | A report is created, investigated, resolved with a recorded outcome, and closed after that outcome is communicated. A progress update alone does not resolve or close it. |
 
 ## 2.3 Use Case Diagram
@@ -84,9 +86,9 @@ parcel traceability issues at small pickup stations.The system comprises three u
 |---|---|
 | **ID** | UC-01 |
 | **Name** | Registration and Authentication |
-| **Primary Actor** | Customer |
+| **Primary Actor** | Customer, Front-Desk and Adminstrator for login and logout only |
 | **Preconditions** | None |
-| **Main Flow** | 1. User opens the customer app.<br>2. User selects "Register" or "Log In".<br>3. For registration: user enters email or select google/Wechat login; system sends OTP via email.<br>4. User enters OTP to verify contact.<br>5. User sets a password.<br>6. System creates account and displays home screen.<br>For login: user enters email and password; system authenticates and displays home screen. |
+| **Main Flow** | **Customer**<br> 1. User opens the customer app.<br>2. User selects "Register" or "Log In".<br>3. For registration: user enters email or select google/Wechat login; system sends OTP via email.<br>4. User enters OTP to verify contact.<br>5. User sets a password.<br>6. System creates account and displays home screen.<br>For login: user enters email and password; system authenticates and displays home screen. <br>**Staff and Administrator** <br> 1. Front Desk Staff and administrator enter email and password login.<br>2. System opens the interface for their role. |
 | **Alternative Flows** | 3a. OTP expires after 10 minutes; user must request new one.<br>3b. Invalid OTP 3 times: system locks for 15 minutes. |
 | **Postconditions** | Success: user is authenticated, account persists, home screen displayed.<br>Failure: user remains on login screen; error message shown. |
 
@@ -108,9 +110,9 @@ parcel traceability issues at small pickup stations.The system comprises three u
 |---|---|
 | **ID** | UC-03 |
 | **Name** | Check parcel status and Shelf location |
-| **Primary Actor** | Customer |
+| **Primary Actor** | Customer, Front Desk staff |
 | **Preconditions** | Customer is authenticated.Customer has at lest on parcel in the system.|
-| **Main Flow** | 1. Customer navigates to "My Parcels".<br> 2. System search all parcels linked to the customer.<br> 3. System displays the detail of all parcels including tracking number, description, current status and shelf location(if ready.)4. Customer taps on a parcel to see full details and status history.|
+| **Main Flow** | **Customer** <br>1. Customer navigates to "My Parcels".<br> 2. System search all parcels linked to the customer.<br> 3. System displays the detail of all parcels including tracking number, description, current status and shelf location(if ready.)4. Customer taps on a parcel to see full details and status history.<br> **Front Desk staff**<br> 1.Staff opens Parcel View.<br>2. The system shows only parcels linked to the customer id of the logged-in customer. Authorized staff can look up matched and Unmatched parcels.  |
 | **Alternative Flows** | 2a. If no parcel is found, system display "No Parcel awaiting pickup" message. |
 | **Postconditions** |  Parcel details and status are displayed. |
 
@@ -158,12 +160,12 @@ parcel traceability issues at small pickup stations.The system comprises three u
 
 | Field | Value |
 |---|---|
-| **ID** | UC-07 |
+| **ID** | UC-11 |
 | **Name** | Parcel register and Shelving |
 | **Primary Actor** | Front-Desk Staff |
 | **Preconditions** | Staff is authenticated; a physical parcel has arrived at the station. |
-| **Main Flow** | 1. Staff receives parcel and opens the staff console.<br>2. Staff scans parcel barcode or manually enters the parcel's tracking number (barcode).<br>3. System checks if the number duplicated; if new, staff enters parcel details: sender, description (optional).<br>4. System records register timestamp and staff member ID.<br>5. Staff check the shelf capacity.If has space, assigns a shelf location (e.g., A-3-12) via GUI .<br>6. System updates parcel status to "Ready".<br>7. Parcel is ready for booking (UC-02). |
-| **Alternative Flows** | 3a. Parcel number is duplicated: staff reports via incident form for manual follow-up. |
+| **Main Flow** | 1. Staff receives parcel and opens the staff console.<br>2. Staff scans parcel barcode or manually enters the parcel's tracking number (barcode).<br>3. System checks if the number exist; if new, staff enters parcel details: sender, description (optional).<br>4. System records register timestamp and staff member ID.<br>5. Staff check the shelf capacity.If has space, assigns a shelf location (e.g., A-3-12) via GUI .<br>6. System updates parcel status to "Ready".<br>7. Parcel is ready for booking (UC-02). |
+| **Alternative Flows** | 3a. Parcel number is exist: staff reports via incident form for manual follow-up. No record matches the tracking number: create one registered record with no customer_id, mark it Unmatched, |
 | **Postconditions** | Parcel record created, shelf location assigned, status set to "Ready". |
 
 
@@ -198,7 +200,7 @@ parcel traceability issues at small pickup stations.The system comprises three u
 
 | Field | Value |
 |---|---|
-| **ID** | UC-10 |
+| **ID** | UC-08 |
 | **Name** | Report Missing or Damaged Parcel |
 | **Primary Actor** | Customer |
 | **Secondary Actor** | Front-Desk Staff |
@@ -219,7 +221,17 @@ parcel traceability issues at small pickup stations.The system comprises three u
 | **Alternative Flows** | 2a. No logs found for selected filters: system displays "No records found." |
 | **Postconditions** | Report is generated and displayed; export succeeds. |
 
+### UC-12: Register Tracking Number
 
+| Field | Value |
+|---|---|
+| **ID** | UC-12 |
+| **Name** | Register Tracking Number | 
+| **Primary Actor** | Customer | 
+| **Preconditions** | Customer is authenticated. | 
+| **Main Flow** | 1. Customer opens Register Tracking Number and enters the parcel tracking number.<br>2. The system checks that the input is not empty and looks for an existing parcel record.<br>3. If no record exists, create one linked to the customer_id, with Awaiting Arrival status and a tracking-number registration timestamp.<br>4. Show confirmation. The record is visible in My Parcels but cannot be booked until the physical parcel arrives and is Ready. |
+| **Alternative Flows** | 2a. The number already belongs to this customer.2c. The number matches an Unmatched parcel: link that existing record to the customer id and clear Unmatched statusautomatically. Updating the new status of the parcel. |
+| **Postconditions** | The unique parcel record is linked to the customer. New expected parcels are Awaiting Arrival. 
 ## 4. Specific Requirements
 
 ### 4.1 Fucntional Requirements
@@ -229,8 +241,8 @@ parcel traceability issues at small pickup stations.The system comprises three u
 |FR-02|System shall lock an account for 15 minutes after 3 consecutive failed login.|**M**|
 |FR-03|System may allow customer to register or login using their Google account via the "Continue with Google" button |**C**|
 |FR-04|System may allow customer to register or login using their Wechat account via a WeChat OAuth QR code for the customer to scan. |**C**|
-|FR-05|System shall display all parcels linked to a logged-in customer, including tracking number, status, description, shelf location, status history|**M**|
-|FR-06|System shall allow customer to serch their parcel by tracking number|**S**|
+|FR-05|System shall display all parcels linked to a logged-in customer, including tracking number, status, description, shelf location, status history.|**M**|
+|FR-06|System shall allow customer to serch their parcel by tracking number.|**S**|
 |FR-07|System shall allow customer to book a available time slot(15 minutes) . The time slots shall show current remaining booking capacity for today and a seven-day view. |**M**|
 |FR-08|System shall set a maximum capacity limit per time slot on how many bookings are allowed per time slot, and use a concurrency safeguard to prevent overbooking.Completing pickup shall not reopen the same slot's booked capacity|**M**|
 |FR-09|System shall generate a single-use QR code for each booking before and after 15 minutes.|**M**|
@@ -243,20 +255,21 @@ FR-10|System shall incalidate a OR code immediately after scanning code successf
 |FR-16|System shall allow staff to register a parcel by scanning barcode or manually entering its tracking number and assigning  a shelf location.Staff id and timestamp should also be record for tracking|**M**|
 |FR-17|System can display a dashboard showing days booking including top 3 booking time shot, number of full time slot.|**C**|
 |FR-18|System shall provide a contact and follow up window for customer to track their all overdue parcels.Contact message and contact attempts should be recorded|**M**|
-|FR-19| System shall allow staff to register parcel by scanning barcode and manual tracking-number entry. |**M**|
+|FR-19| System shall allow staff and customer to verify parcel confirmation by scanning barcode(Staff) and manual tracking-number entry(Customer).If Staff scanning barcode unsuccessfully, manual enter tracking number is allowed. |**M**|
 |FR-20|The system shall expire an email verification OTP 10 minutes|**S**|
-
+| FR-21 | The system shall allow adminstrator create edit unique shelf locations, time slot list and edit their capacity/availability.| **S** |
+| FR-22 | The system shall let customers cancel or reschedule their Scheduled booking before its reservated time slot ends. Cancellation shall revoke the QR and release reservations.|**M**|
 
 ### 4.2 Non-Functional Requirements
 | ID | Requirement | Priority |
 |---|---|---|
 |NFR-01 |With 20 users operating at the same time, 95% of requests for parcel status and booking pages shall complete within 3 seconds.  | **M**|
-|NFR-02 | The system shall return a result within 2 seconds for 95% of QR code and parcel barcode verification requests, measured from when the system receives the request. | **M**  
-|NFR-03 |   The deployed system shall use HTTPS. Passwords shall be stored using secure password hashing and shall not be stored as plain text. | **M**  |
+|NFR-02 |    The system shall return a result within 2 seconds for 95% of QR code and parcel barcode verification requests, measured from when the system receives the request. | **M**  
+|NFR-03 | Passwords shall be stored using secure password hashing and shall not be stored as plain text. | **M**  |
 |NFR-04 | Customers shall not be able to access another customer’s data by changing a URL or parcel ID. Logs shall not contain passwords, OTPs, or usable QR tokens. | **M**  |
 |NFR-05 | Confirmed bookings, handover records, and issue records shall remain available after a system restart. Email delivery failures shall not remove confirmed bookings. | **M**  
 |NFR-06 | Customers should be able to open My Parcels or Book Pickup from the home page within two clicks. At least four out of five first-time users should be able to complete a booking within 2 minutes without guidance. | **S** |
-NFR-07 | The system shall be tested on the Chrome and Safari versions specified in the SRS, and the tested versions shall be recorded. At screen widths of 360px and 1366px, the customer interface shall allow parcel enquiries and bookings without overlapping main buttons.| **M**  |
+NFR-07 | The system shall be tested on the Chrome and Safari versions specified in the SRS At screen widths of 360px and 1366px, the customer interface shall allow parcel enquiries and bookings without overlapping main buttons.| **M**  |
 | NFR-08 |The database should be backed up daily and should be recoverable from a backup within 30 minutes. | **S**  |
 
 ### 4.3 External Interface Requirements
