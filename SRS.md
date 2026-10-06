@@ -125,7 +125,7 @@ parcel traceability issues at small pickup stations.The system comprises three u
 | **Primary Actor** | Customer |
 | **Secondary Actors** | Front-Desk Staff |
 | **Preconditions** | Customer has an active booking and valid QR code that is not yet scanned. |
-| **Main Flow** | 1. Customer arrives at pickup station before or on booked time slot.<br>2. Customer opens the web application or email and displays QR code to scanner.<br>3. Scanner scans the QR code.<br>4. System verifies the QR code, retrieves linked parcels, and checks customer identity (matching email).<br>5. System marks booking as "In Progress"; parcels' status changes to "Being Released".<br>6. Customer retrieves parcels from shelf and performs a inspection.<br>7. Customer confirms by scanning/entering the parcel barcodes by the scanner.<br>8. System marks parcels as "Released"; QR code is invalidated.<br>9. <br>10. Customer leaves; booking is closed. |
+| **Main Flow** | 1. Customer arrives at pickup station before or on booked time slot.<br>2. Customer opens the web application or email and displays QR code to scanner.<br>3. Scanner scans the QR code.<br>4. System verifies the QR code, retrieves linked parcels, and checks customer identity (matching email).<br>5. System marks booking as "In Progress"; parcels' status changes to "Being Released".<br>6. Customer retrieves parcels from shelf and performs a inspection.<br>7. Customer confirms by scanning/entering the parcel barcodes by the scanner.<br>8. System marks parcels as "Released"; QR code is invalidated. <br>9. Customer leaves; booking is closed. |
 | **Alternative Flows** | 1a. Customer arrives after the 30-minute window: system displays "Slot expired" and offers to rebook.<br>4a. QR code is expired or invalid: system rejects scan.<br>6a. Parcel is missing or damaged: Customer reports the issue to front-desk staff through UC-08. The affected parcel is flagged as "Issue". Customer may continue collecting unaffected parcels. |
 | **Postconditions** | Parcels are released to customer; delivery logged with timestamp; booking closed; QR code is invalidated. |
 
@@ -230,7 +230,7 @@ parcel traceability issues at small pickup stations.The system comprises three u
 | **Primary Actor** | Customer | 
 | **Preconditions** | Customer is authenticated. | 
 | **Main Flow** | 1. Customer opens Register Tracking Number and enters the parcel tracking number.<br>2. The system checks that the input is not empty and looks for an existing parcel record.<br>3. If no record exists, create one linked to the customer_id, with Awaiting Arrival status and a tracking-number registration timestamp.<br>4. Show confirmation. The record is visible in My Parcels but cannot be booked until the physical parcel arrives and is Ready. |
-| **Alternative Flows** | 2a. The number already belongs to this customer.2c. The number matches an Unmatched parcel: link that existing record to the customer id and clear Unmatched statusautomatically. Updating the new status of the parcel. |
+| **Alternative Flows** | 2a. The number already belongs to this customer. <br> 2b. The number matches an Unmatched parcel: link that existing record to the customer id and clear Unmatched statusautomatically. Updating the new status of the parcel. |
 | **Postconditions** | The unique parcel record is linked to the customer. New expected parcels are Awaiting Arrival. 
 ## 4. Specific Requirements
 
