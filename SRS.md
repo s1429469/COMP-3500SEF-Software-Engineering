@@ -243,7 +243,7 @@ FR-10|System shall incalidate a OR code immediately after scanning code successf
 |FR-16|System shall allow staff to register a parcel by scanning barcode or manually entering its tracking number and assigning  a shelf location.Staff id and timestamp should also be record for tracking|**M**|
 |FR-17|System can display a dashboard showing days booking including top 3 booking time shot, number of full time slot.|**C**|
 |FR-18|System shall provide a contact and follow up window for customer to track their all overdue parcels.Contact message and contact attempts should be recorded|**M**|
-|FR-19| System shall allow staff to verify parcel release by scanning barcode and manual tracking-number entry. |**M**|
+|FR-19| System shall allow staff to register parcel by scanning barcode and manual tracking-number entry. |**M**|
 |FR-20|The system shall expire an email verification OTP 10 minutes|**S**|
 
 
