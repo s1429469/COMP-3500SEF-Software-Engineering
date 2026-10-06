@@ -131,7 +131,3 @@ sequenceDiagram
     API->>DB: Create booking
     API-->>S: Booking created
 ```
-API5 -> DB5: Create booking
-API5 --> S5: Booking created
-
-@enduml
