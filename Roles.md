@@ -10,7 +10,7 @@
 | CHEN QIAOQIN   | Frontend Developer                     | HTML / CSS / JS, frontend implementation, UI screenshots                                   |
 | CAI JIAYU     | Backend Developer                      | Spring Boot + Java, API development, API documentation                                     |
 | LI Lili           | Testing                                | Test cases, testing document, bug reporting                                                |
-| student name     | Software Evolution & Documentation     | Limitations, future improvements, report formatting                                        |
+| Zhang Yiteng     | Software Evolution & Documentation     | Limitations, future improvements, report formatting                                        |
 
 ## Report Section Mapping
 
