@@ -8,7 +8,7 @@
 | student name     | UI/UX Design                           | Class Diagram, Sequence Diagram, User Flow, prototype                                      |
 | student name     | UI/UX Design                           | Class Diagram, Sequence Diagram, User Flow, prototype                                      |
 | CHEN QIAOQIN   | Frontend Developer                     | HTML / CSS / JS, frontend implementation, UI screenshots                                   |
-| student name     | Backend Developer                      | Spring Boot + Java, API development, API documentation                                     |
+| CAI JIAYU     | Backend Developer                      | Spring Boot + Java, API development, API documentation                                     |
 | LI Lili           | Testing                                | Test cases, testing document, bug reporting                                                |
 | student name     | Software Evolution & Documentation     | Limitations, future improvements, report formatting                                        |
 
