@@ -6,6 +6,7 @@
 |----------|-----------------|--------------------------------------------------|-----------------|--------|------------------|
 | Sprint 1 |  Requirements   | Write requirements document and Use Case Diagram | [member]        | To Do  |                  |
 | Sprint 1 | Software Design | Create Class Diagram and Sequence Diagram        | [member]        | To Do  |                  |
+| Sprint 1 | Software Design | Create User Flow and Sequence Diagram            | [member]        | To Do  |                  |
 | Sprint 1 |     Database    | Design ER diagram and create tables in Oracle    | [Chen Wong Wai] | To Do  |                  |
 | Sprint 1 |  Implementation | Set up Spring Boot project structure             | [member]        | To Do  |                  |
 | Sprint 1 |  Implementation | Build frontend page skeleton (HTML/CSS/JS)       | [member]        | To Do  |                  |
@@ -15,6 +16,7 @@
 
 | Sprint   |  Analysis Task  |                        Tasks                     |      Owner      | Status | Estimated effort |
 |----------|-----------------|--------------------------------------------------|-----------------|--------|------------------|
+| Sprint 2 | Software Design | Create Prototype                                 | [member]        | To Do  |                  |
 | Sprint 2 | Implementation  | Implement user login and registration            | [CHEN QIAOQIN]        | To Do  |                  |
 | Sprint 2 | Implementation  | Develop "My Parcels" page                        | [CHEN QIAOQIN]        | To Do  |                  |
 | Sprint 2 | Implementation  | Implement parcel inbound registration            | [member]        | To Do  |                  |
