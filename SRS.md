@@ -158,7 +158,7 @@ parcel traceability issues at small pickup stations.The system comprises three u
 
 | Field | Value |
 |---|---|
-| **ID** | UC-11 |
+| **ID** | UC-07 |
 | **Name** | Parcel register and Shelving |
 | **Primary Actor** | Front-Desk Staff |
 | **Preconditions** | Staff is authenticated; a physical parcel has arrived at the station. |
@@ -198,7 +198,7 @@ parcel traceability issues at small pickup stations.The system comprises three u
 
 | Field | Value |
 |---|---|
-| **ID** | UC-08 |
+| **ID** | UC-10 |
 | **Name** | Report Missing or Damaged Parcel |
 | **Primary Actor** | Customer |
 | **Secondary Actor** | Front-Desk Staff |
