@@ -140,7 +140,7 @@ parcel traceability issues at small pickup stations.The system comprises three u
 | **Preconditions** | Customer contact (email) is verified. |
 | **Main Flow** | System triggers notifications at key parcel lifecycle events:<br>1. "Parcel Arrived" – when register is complete and parcel is on shelf.<br>2. "Ready for Pickup" – when staff marks status ready and mark the shelf location.<br>3. "Booking Confirmed" – when customer books a time slot (UC-02).<br>4. "Pickup Overdue" – if parcel is not picked up by end of overdue window (UC-08). |
 | **Alternative Flows** | None |
-| **Postconditions** | Notification is sent via SMS and/or push; delivery logged. |
+| **Postconditions** | Notification is sent via Email; delivery logged. |
 
 
 ### UC-06: Set Language Preference
