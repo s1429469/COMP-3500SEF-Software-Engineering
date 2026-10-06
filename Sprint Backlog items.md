@@ -16,7 +16,7 @@
 | Sprint   |  Analysis Task  |                        Tasks                     |      Owner      | Status | Estimated effort |
 |----------|-----------------|--------------------------------------------------|-----------------|--------|------------------|
 | Sprint 2 | Implementation  | Implement user login and registration            | [member]        | To Do  |                  |
-| Sprint 2 | Implementation  | Develop "My Parcels" page                        | [member]        | To Do  |                  |
+| Sprint 2 | Implementation  | Develop "My Parcels" page                        | [CHEN QIAOQIN]        | To Do  |                  |
 | Sprint 2 | Implementation  | Implement parcel inbound registration            | [member]        | To Do  |                  |
 | Sprint 2 | Implementation  | Build supervisor dashboard                       | [member]        | To Do  |                  |
 | Sprint 2 | Testing         | Write test cases for login and parcel query      | [LI Lili]        | To Do  |       3           |
