@@ -16,7 +16,7 @@
 
 | Sprint   |  Analysis Task  |                        Tasks                     |      Owner      | Status | Estimated effort |
 |----------|-----------------|--------------------------------------------------|-----------------|--------|------------------|
-| Sprint 2 | Software Design | Create Prototype                                 | [Chau Wai Ming]        | To Do  |                  |
+| Sprint 2 | Software Design | Create Prototype                                 | [Chau Wai Ming, ChenSiWei]        | To Do  |                  |
 | Sprint 2 | Implementation  | Implement user login and registration            | [CHEN QIAOQIN]        | To Do  |                  |
 | Sprint 2 | Implementation  | Develop "My Parcels" page                        | [CHEN QIAOQIN]        | To Do  |                  |
 | Sprint 2 | Implementation  | Implement parcel inbound registration            | [member]        | To Do  |                  |
