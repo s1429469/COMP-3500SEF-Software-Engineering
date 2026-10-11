@@ -36,6 +36,7 @@ parcel traceability issues at small pickup stations.The system comprises three u
 | ---|---|
 |Parcel| A package waiting for pick up|
 |Time slot|A 15 minutes slot for customer pick up|
+|Pickup grace window|A 15-minute period after a time slot ends in which a booked customer may still check in without being treated as expired.|
 |Booking|A customer's reservation of a time slot for parcel pickup |
 |QR code|A single-use code linked to a booking and parcel |
 |Overdue|Parcel not picked up by customer within 72 hours of its first status updating to Ready|
@@ -67,7 +68,8 @@ parcel traceability issues at small pickup stations.The system comprises three u
 | Booking | Completed | Every linked parcel has a recorded handover or has been transferred to an issue process. |
 | Booking | Cancelled | Cancelled before pickup; token and parcel reservations are revoked. |
 | Booking | Expired / No-Show | The pickup window ended while the booking was still Scheduled. No-Show is the reporting classification of this expired booking. |
-| Parcel | Registered | Intake details recorded; parcel not yet ready on a pickup shelf. |
+| Parcel | Awaiting Arrival | Customer pre-registered the tracking number; the physical parcel has not yet arrived at the station. |
+| Parcel | Registered | Front-desk has received the parcel and recorded intake details; not yet shelved and not yet Ready. |
 | Parcel | Ready | Shelved and potentially bookable, subject to reservation and issue checks. |
 | Parcel | Being Released | Included in an active pickup session; handover has not yet been confirmed. |
 | Parcel | In Storage | Moved from a pickup shelf to a recorded storage location; unavailable for self-service booking. |
@@ -89,7 +91,7 @@ parcel traceability issues at small pickup stations.The system comprises three u
 | **Primary Actor** | Customer, Front-Desk and Adminstrator for login and logout only |
 | **Preconditions** | None |
 | **Main Flow** | **Customer**<br> 1. User opens the customer app.<br>2. User selects "Register" or "Log In".<br>3. For registration: user enters email or select google/Wechat login; system sends OTP via email.<br>4. User enters OTP to verify contact.<br>5. User sets a password.<br>6. System creates account and displays home screen.<br>For login: user enters email and password; system authenticates and displays home screen. <br>**Staff and Administrator** <br> 1. Front Desk Staff and administrator enter email and password login.<br>2. System opens the interface for their role. |
-| **Alternative Flows** | 3a. OTP expires after 10 minutes; user must request new one.<br>3b. Invalid OTP 3 times: system locks for 15 minutes. |
+| **Alternative Flows** | 3a. OTP expires after 10 minutes; user must request new one.<br>Login: after 3 consecutive failed login attempts, the system locks the account for 15 minutes. |
 | **Postconditions** | Success: user is authenticated, account persists, home screen displayed.<br>Failure: user remains on login screen; error message shown. |
 
 
@@ -112,7 +114,7 @@ parcel traceability issues at small pickup stations.The system comprises three u
 | **Name** | Check parcel status and Shelf location |
 | **Primary Actor** | Customer, Front Desk staff |
 | **Preconditions** | Customer is authenticated.Customer has at lest on parcel in the system.|
-| **Main Flow** | **Customer** <br>1. Customer navigates to "My Parcels".<br> 2. System search all parcels linked to the customer.<br> 3. System displays the detail of all parcels including tracking number, description, current status and shelf location(if ready.)4. Customer taps on a parcel to see full details and status history.<br> **Front Desk staff**<br> 1.Staff opens Parcel View.<br>2. The system shows only parcels linked to the customer id of the logged-in customer. Authorized staff can look up matched and Unmatched parcels.  |
+| **Main Flow** | **Customer** <br>1. Customer navigates to "My Parcels".<br> 2. System search all parcels linked to the customer.<br> 3. System displays the detail of all parcels including tracking number, description, current status and shelf location(if ready.)4. Customer taps on a parcel to see full details and status history.<br> **Front Desk staff**<br> 1. Staff opens Parcel View.<br>2. Authorized staff can search by customer ID or tracking number to look up that customer's matched parcels, and can also view Unmatched parcels.  |
 | **Alternative Flows** | 2a. If no parcel is found, system display "No Parcel awaiting pickup" message. |
 | **Postconditions** |  Parcel details and status are displayed. |
 
@@ -125,8 +127,8 @@ parcel traceability issues at small pickup stations.The system comprises three u
 | **Primary Actor** | Customer |
 | **Secondary Actors** | Front-Desk Staff |
 | **Preconditions** | Customer has an active booking and valid QR code that is not yet scanned. |
-| **Main Flow** | 1. Customer arrives at pickup station before or on booked time slot.<br>2. Customer opens the web application or email and displays QR code to scanner.<br>3. Scanner scans the QR code.<br>4. System verifies the QR code, retrieves linked parcels, and checks customer identity (matching email).<br>5. System marks booking as "In Progress"; parcels' status changes to "Being Released".<br>6. Customer retrieves parcels from shelf and performs a inspection.<br>7. Customer confirms by scanning/entering the parcel barcodes by the scanner.<br>8. System marks parcels as "Released"; QR code is invalidated. <br>9. Customer leaves; booking is closed. |
-| **Alternative Flows** | 1a. Customer arrives after the 30-minute window: system displays "Slot expired" and offers to rebook.<br>4a. QR code is expired or invalid: system rejects scan.<br>6a. Parcel is missing or damaged: Customer reports the issue to front-desk staff through UC-08. The affected parcel is flagged as "Issue". Customer may continue collecting unaffected parcels. |
+| **Main Flow** | 1. Customer arrives at pickup station within the booked time slot or its 15-minute pickup grace window.<br>2. Customer opens the web application or email and displays QR code to scanner.<br>3. Scanner scans the QR code.<br>4. System verifies the QR code, retrieves linked parcels, and checks customer identity (matching email).<br>5. System marks booking as "In Progress"; parcels' status changes to "Being Released".<br>6. Customer retrieves parcels from shelf and performs a inspection.<br>7. Customer confirms by scanning the parcel barcodes; if a barcode cannot be scanned, the customer may enter the tracking number manually.<br>8. System marks parcels as "Released"; QR code is invalidated. <br>9. Customer leaves; booking is closed. |
+| **Alternative Flows** | 1a. Customer arrives after the pickup grace window (i.e., more than 15 minutes after the booked time slot ends): system displays "Slot expired" and offers to rebook.<br>4a. QR code is expired or invalid: system rejects scan.<br>6a. Parcel is missing or damaged: Customer reports the issue to front-desk staff through UC-10. The affected parcel is flagged as "Issue". Customer may continue collecting unaffected parcels. |
 | **Postconditions** | Parcels are released to customer; delivery logged with timestamp; booking closed; QR code is invalidated. |
 
 
@@ -138,7 +140,7 @@ parcel traceability issues at small pickup stations.The system comprises three u
 | **Name** | Receive Notifications |
 | **Primary Actor** | Customer |
 | **Preconditions** | Customer contact (email) is verified. |
-| **Main Flow** | System triggers notifications at key parcel lifecycle events:<br>1. "Parcel Arrived" – when register is complete and parcel is on shelf.<br>2. "Ready for Pickup" – when staff marks status ready and mark the shelf location.<br>3. "Booking Confirmed" – when customer books a time slot (UC-02).<br>4. "Pickup Overdue" – if parcel is not picked up by end of overdue window (UC-08). |
+| **Main Flow** | System triggers notifications at key parcel lifecycle events:<br>1. "Parcel Arrived" – when the front desk receives and registers the parcel (status becomes Registered).<br>2. "Ready for Pickup" – when staff shelf the parcel and mark it Ready with a shelf location.<br>3. "Booking Confirmed" – when customer books a time slot (UC-02).<br>4. "Booking Reminder" – sent before the booked time slot begins.<br>5. "Pickup Overdue" – if parcel is not picked up by end of overdue window (UC-09). |
 | **Alternative Flows** | None |
 | **Postconditions** | Notification is sent via Email; delivery logged. |
 
@@ -164,8 +166,8 @@ parcel traceability issues at small pickup stations.The system comprises three u
 | **Name** | Parcel register and Shelving |
 | **Primary Actor** | Front-Desk Staff |
 | **Preconditions** | Staff is authenticated; a physical parcel has arrived at the station. |
-| **Main Flow** | 1. Staff receives parcel and opens the staff console.<br>2. Staff scans parcel barcode or manually enters the parcel's tracking number (barcode).<br>3. System checks if the number exist; if new, staff enters parcel details: sender, description (optional).<br>4. System records register timestamp and staff member ID.<br>5. Staff check the shelf capacity.If has space, assigns a shelf location (e.g., A-3-12) via GUI .<br>6. System updates parcel status to "Ready".<br>7. Parcel is ready for booking (UC-02). |
-| **Alternative Flows** | 3a. Parcel number is exist: staff reports via incident form for manual follow-up. No record matches the tracking number: create one registered record with no customer_id, mark it Unmatched, |
+| **Main Flow** | 1. Staff receives parcel and opens the staff console.<br>2. Staff scans parcel barcode or manually enters the parcel's tracking number (barcode).<br>3. System checks if the number unexist; if new, staff enters parcel details: sender, description (optional).<br>4. System records register timestamp and staff member ID.<br>5. Staff check the shelf capacity.If has space, assigns a shelf location (e.g., A-3-12) via GUI .<br>6. System updates parcel status to "Ready".<br>7. Parcel is ready for booking (UC-02). |
+| **Alternative Flows** | 3a. Tracking number already exists (including a customer-registered or Unmatched record): the system reuses that existing record and continues shelving, linking it to the customer where applicable; no incident form is raised. If no record matches the tracking number: create one Registered record with no customer_id and mark it Unmatched.<br>5a. No shelf location is available: the parcel remains in Registered status and the system prompts staff to free up capacity or wait; it is not marked Ready. |
 | **Postconditions** | Parcel record created, shelf location assigned, status set to "Ready". |
 
 
@@ -177,7 +179,7 @@ parcel traceability issues at small pickup stations.The system comprises three u
 | **Name** | View Booking List |
 | **Primary Actor** | Front-Desk Staff |
 | **Preconditions** | Staff is authenticated. |
-| **Main Flow** | 1. Staff navigates to "Today's Bookings" on the staff console.<br>2. System displays a table of all bookings for the current date, grouped by time slot:<br>   - Time slot (e.g., 10:00–10:30)<br>   - Number of bookings<br>   - Customers booked (anonymized: phone last 4 digits or initials)<br>   - Associated parcel count<br>   - Current no-show count (not yet arrived)<br>3. Staff can filter by slot status (Upcoming, In Progress, Completed, No-Show).<br>4. Staff taps on a slot to expand and see customer names and parcel details. |
+| **Main Flow** | 1. Staff navigates to "Today's Bookings" on the staff console.<br>2. System displays a table of all bookings for the current date, grouped by time slot:<br>   - Time slot (e.g., 10:00–10:15)<br>   - Number of bookings<br>   - Customers booked (anonymized: phone last 4 digits or initials)<br>   - Associated parcel count<br>   - Current no-show count (bookings whose pickup window ended without arrival)<br>3. Staff can filter by slot status (Upcoming, In Progress, Completed, No-Show).<br>4. Staff taps on a slot to expand and see customer names and parcel details. |
 | **Alternative Flows** | 2a. No bookings for today: system displays "No bookings scheduled." |
 | **Postconditions** | Booking dashboard is displayed and refreshes every 30 seconds. |
 
@@ -191,7 +193,7 @@ parcel traceability issues at small pickup stations.The system comprises three u
 | **Primary Actor** | Front-Desk Staff |
 | **Secondary Actors** | Administrator |
 | **Preconditions** | A parcel has been shelved for more than 72 hours. |
-| **Main Flow** | 1. System identifies overdue parcels and flags them automatically.<br>2. Staff console displays an "Overdue Parcels" section showing details.<br>3. Staff reviews overdue list: tracking number, shelf location, days overdue, last notification date.<br>4. Staff attempts to contact customer via email.<br>5. If customer responds and confirms pickup, staff offers an immediate time slot.<br>6. If no response after two contact attempts, staff escalates to manager and remove parcels from shelf to storage room: <br>7. System logs all contact actions with timestamps and remove the shlf location. |
+| **Main Flow** | 1. System identifies overdue parcels and flags them automatically.<br>2. Staff console displays an "Overdue Parcels" section showing details.<br>3. Staff reviews overdue list: tracking number, shelf location, days overdue, last notification date.<br>4. Staff attempts to contact customer via email.<br>5. If customer responds and confirms pickup, staff offers an immediate time slot.<br>6. If no response after two contact attempts, staff escalates to the Administrator and moves the parcels from the shelf to the storage room.<br>7. System logs all contact actions with timestamps and remove the shlf location. |
 | **Alternative Flows** | 4a. Customer confirms pickup: UC-03 and UC-04 flow is triggered.<br>5a. Parcel is marked for "Remove from shelf" |
 | **Postconditions** | Overdue parcel is either picked up or moved to storage room; all contact attempts are logged. |
 
@@ -230,8 +232,21 @@ parcel traceability issues at small pickup stations.The system comprises three u
 | **Primary Actor** | Customer | 
 | **Preconditions** | Customer is authenticated. | 
 | **Main Flow** | 1. Customer opens Register Tracking Number and enters the parcel tracking number.<br>2. The system checks that the input is not empty and looks for an existing parcel record.<br>3. If no record exists, create one linked to the customer_id, with Awaiting Arrival status and a tracking-number registration timestamp.<br>4. Show confirmation. The record is visible in My Parcels but cannot be booked until the physical parcel arrives and is Ready. |
-| **Alternative Flows** | 2a. The number already belongs to this customer. <br> 2b. The number matches an Unmatched parcel: link that existing record to the customer id and clear Unmatched statusautomatically. Updating the new status of the parcel. |
+| **Alternative Flows** | 2a. The number already belongs to this customer. <br> 2b. The number matches an Unmatched parcel: link that existing record to the customer id, clear its Unmatched status, and set its status to Registered if it has not yet been shelved (otherwise keep its current shelving status). |
 | **Postconditions** | The unique parcel record is linked to the customer. New expected parcels are Awaiting Arrival. 
+
+### UC-13: Manage Shelf Locations and Time Slots
+
+| Field | Value |
+|---|---|
+| **ID** | UC-13 |
+| **Name** | Manage Shelf Locations and Time Slots |
+| **Primary Actor** | Administrator |
+| **Preconditions** | Administrator is authenticated. |
+| **Main Flow** | 1. Administrator navigates to "Shelf & Slots" management.<br>2. **Shelf locations:** Administrator creates, edits, or retires unique shelf locations (e.g., A-3-12) and marks each as available or unavailable for booking.<br>3. **Time slots:** Administrator defines the 15-minute time slot list and edits the capacity (maximum bookings) for each slot.<br>4. System validates that shelf locations are unique and that capacities are non-negative.<br>5. System saves the changes and applies them to booking (UC-02) and shelving (UC-07) flows. |
+| **Alternative Flows** | 2a. Administrator marks a shelf location unavailable: the system prevents new bookings from referencing it while keeping existing assignments valid.<br>3a. Capacity is reduced below the number of existing bookings in a slot: the system keeps existing bookings and applies the new capacity to future bookings only. |
+| **Postconditions** | Shelf locations and time slots (with capacities) are persisted and reflected in UC-02 and UC-07. |
+
 ## 4. Specific Requirements
 
 ### 4.1 Fucntional Requirements
@@ -245,20 +260,20 @@ parcel traceability issues at small pickup stations.The system comprises three u
 |FR-06|System shall allow customer to serch their parcel by tracking number.|**S**|
 |FR-07|System shall allow customer to book a available time slot(15 minutes) . The time slots shall show current remaining booking capacity for today and a seven-day view. |**M**|
 |FR-08|System shall set a maximum capacity limit per time slot on how many bookings are allowed per time slot, and use a concurrency safeguard to prevent overbooking.Completing pickup shall not reopen the same slot's booked capacity|**M**|
-|FR-09|System shall generate a single-use QR code for each booking before and after 15 minutes.|**M**|
-FR-10|System shall incalidate a OR code immediately after scanning code successfully, preventing re-use.|**M**
-|FR-11|System shall send email notifications to the customer.(Booking confirmed, Parcel Overdue, Booking reminder before 15 minutes, Parcel register)|**M**|
+|FR-09|System shall generate a single-use QR code for each booking immediately after the booking is confirmed (within 1 minute).|**M**|
+|FR-10|System shall invalidate a QR code once the booking's linked parcels are released (handover confirmed), and shall reject any re-scan of an already-used QR code to prevent re-use.|**M**|
+|FR-11|System shall send email notifications to the customer: Parcel Arrived, Ready for Pickup, Booking Confirmed, Booking Reminder (before the booked time slot begins), and Pickup Overdue.|**M**|
 |FR-12|System shall allow automatically flag parcels that not picked up within 72 hours as "Overdue"|**M**|
-|FR-13|System shall allow user(customer, staff) to select their preferred language in setting:English,Simplified Chinese,Traditional Chinese.(Drop-down menu)|**S**|
+|FR-13|System shall allow users (customer, staff, administrator) to select their preferred language in settings: English, Simplified Chinese, Traditional Chinese (drop-down menu).|**S**|
 | FR-14 | System shall persist language preference to user account and apply it consistently across all UI screens, messages, date/time formats, and notifications. | **S** |
 | FR-15 | System shall detect browser or device language on first login and pre-select the matching language option if available; default to English if no match. | **S** |
 |FR-16|System shall allow staff to register a parcel by scanning barcode or manually entering its tracking number and assigning  a shelf location.Staff id and timestamp should also be record for tracking|**M**|
 |FR-17|System can display a dashboard showing days booking including top 3 booking time shot, number of full time slot.|**C**|
 |FR-18|System shall provide a contact and follow up window for customer to track their all overdue parcels.Contact message and contact attempts should be recorded|**M**|
-|FR-19| System shall allow staff and customer to verify parcel confirmation by scanning barcode(Staff) and manual tracking-number entry(Customer).If Staff scanning barcode unsuccessfully, manual enter tracking number is allowed. |**M**|
+|FR-19| System shall allow both staff and customer to verify parcel handover by scanning the parcel barcode; if the barcode cannot be scanned, manual tracking-number entry shall be allowed. |**M**|
 |FR-20|The system shall expire an email verification OTP 10 minutes|**S**|
 | FR-21 | The system shall allow adminstrator create edit unique shelf locations, time slot list and edit their capacity/availability.| **S** |
-| FR-22 | The system shall let customers cancel or reschedule their Scheduled booking before its reservated time slot ends. Cancellation shall revoke the QR and release reservations.|**M**|
+| FR-22 | The system shall let customers cancel or reschedule their Scheduled booking at any time before the booked time slot (including its 15-minute pickup grace window) ends; once that window ends the booking becomes Expired/No-Show. Cancellation shall revoke the QR and release reservations.|**M**|
 
 ### 4.2 Non-Functional Requirements
 | ID | Requirement | Priority |
@@ -269,15 +284,15 @@ FR-10|System shall incalidate a OR code immediately after scanning code successf
 |NFR-04 | Customers shall not be able to access another customer’s data by changing a URL or parcel ID. Logs shall not contain passwords, OTPs, or usable QR tokens. | **M**  |
 |NFR-05 | Confirmed bookings, handover records, and issue records shall remain available after a system restart. Email delivery failures shall not remove confirmed bookings. | **M**  
 |NFR-06 | Customers should be able to open My Parcels or Book Pickup from the home page within two clicks. At least four out of five first-time users should be able to complete a booking within 2 minutes without guidance. | **S** |
-NFR-07 | The system shall be tested on the Chrome and Safari versions specified in the SRS At screen widths of 360px and 1366px, the customer interface shall allow parcel enquiries and bookings without overlapping main buttons.| **M**  |
+|NFR-07 | The system shall be tested on the latest stable version of Chrome and on Safari 16+ as specified in Section 4.3. At screen widths of 360px and 1366px, the customer interface shall allow parcel enquiries and bookings without overlapping main buttons.| **M**  |
 | NFR-08 |The database should be backed up daily and should be recoverable from a backup within 30 minutes. | **S**  |
 
 ### 4.3 External Interface Requirements
 
 | Interface | Type | Specification |
 |---|---|---|
-| **Customer App** | User Interface | Responsive web UI; primary actions (book, view status) within 2 taps. Support Chrome, Safari 16+. |
-| **Staff Console** | User Interface | Tablet/desktop; large touch targets; Support Chrome, Safari 16+. |
+| **Customer App** | User Interface | Responsive web UI; primary actions (book, view status) within 2 taps. Support latest stable Chrome and Safari 16+. |
+| **Staff Console** | User Interface | Tablet/desktop; large touch targets; Support latest stable Chrome and Safari 16+. |
 | **Admin Dashboard** | User Interface | Web-based; tabular views of logs and metrics; export to CSV. |
 | **Email Notification Service** | Software Integration | Email provider interface for OTP, booking, parcel, and issue messages. SMS and push integrations are not required by the current email-based scope. |
 |**QR Code/ Barcode scanner**|Hareware Interface |Station scanner submits booking QR tokens and parcel barcode input. It shall distinguish token validation from parcel handover input and bind confirmation. Manual parcel tracking-number entry is available when barcode reading fails.|
