@@ -12,7 +12,7 @@
 | Sprint 1 |  Implementation | Build frontend page skeleton (HTML/CSS/JS)       | [member]        | To Do  |                  |
 | Sprint 1 |  Documentation  | Set up GitHub repository and Google Doc          | [Chen Wong Wai] | Done   |     0.5h         |
 
-## Sprint 2 (Oct 7 - Oct 20)
+## Sprint 2 (Oct 7 - Oct 27)
 
 | Sprint   |  Analysis Task  |                        Tasks                     |      Owner      | Status | Estimated effort |
 |----------|-----------------|--------------------------------------------------|-----------------|--------|------------------|
@@ -23,7 +23,7 @@
 | Sprint 2 | Implementation  | Build supervisor dashboard                       | [CHEN QIAOQIN]        | To Do  |                  |
 | Sprint 2 | Testing         | Write test cases for login and parcel query      | [LI Lili]        | To Do  |       3           |
 
-## Sprint 3 (Oct 21 - Nov 3)
+## Sprint 3 (Oct 28 - Nov 10)
 
 | Sprint   |  Analysis Task  |                        Tasks                     |      Owner      | Status | Estimated effort |
 |----------|-----------------|--------------------------------------------------|-----------------|--------|------------------|
@@ -34,7 +34,7 @@
 | Sprint 3 | Documentation   | Write API documentation                          | [member]        | To Do  |                  |
 | Sprint 3 | Testing         | Prepare testing document                         | [LI Lili]        | To Do  |                  |
 
-## Sprint 4 (Nov 4 - Nov 17)
+## Sprint 4 (Nov 12 - Nov 26)
 
 | Sprint   |  Analysis Task  |                        Tasks                     |      Owner      | Status | Estimated effort |
 |----------|-----------------|--------------------------------------------------|-----------------|--------|------------------|
