@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C-08 QR Code Display – MU88 Parcel</title>
+<link rel="stylesheet" href="../assets/css/common.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <span class="logo">MU88 PARCEL</span>
+    <a class="menu-link" href="#">Menu</a>
+  </header>
+  <main>
+    <h1 class="page-title">QR Code for Pickup</h1>
+    <p>Tracking ID: TP2026001</p>
+    <p>Pickup Time: 12 Oct, 14:00 - 16:00</p>
+
+    <div class="qr-box">
+      <span id="qr-placeholder">[QR Code placeholder box here]</span>
+      <canvas id="qr-canvas" width="216" height="216"></canvas>
+    </div>
+    <p class="muted" style="text-align:center;">Show this QR code to staff to collect your parcel.</p>
+
+    <button class="btn" type="button" id="view-qr">View QR Code</button>
+    <a class="btn" href="c07-booking-confirmation.html">Back to Booking Confirmation</a>
+  </main>
+  <footer>MU88 Parcel Service</footer>
+</div>
+<script src="../assets/js/main.js"></script>
+<script>
+document.getElementById('view-qr').addEventListener('click', function () {
+  var c = document.getElementById('qr-canvas');
+  document.getElementById('qr-placeholder').style.display = 'none';
+  c.style.display = 'block';
+  drawFakeQR(c);
+});
+</script>
+<script src="../assets/js/demo.js"></script>
+</body>
+</html>
