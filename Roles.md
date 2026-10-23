@@ -4,7 +4,7 @@
 | Name             | Role                                   | Responsibilities                                                                           |
 |------------------|----------------------------------------|--------------------------------------------------------------------------------------------|
 | Chen Wong Wai    | Database Engineer                      | Overall coordination, Oracle database design, SQL, ER diagram, report formatting           |
-| student name     | Requirements Engineering               | Requirements gathering, Use Case Diagram, requirements document                            |
+| CHUNG Ka KI     | Requirements Engineering               | Requirements gathering, Use Case Diagram, requirements document                            |
 | ChenSiWei    | UI/UX Design                           | Class Diagram, Sequence Diagram, User Flow, prototype                                      |
 | Chau Wai Ming     | UI/UX Design                           | Class Diagram, Sequence Diagram, User Flow, prototype                                      |
 | CHEN QIAOQIN   | Frontend Developer                     | HTML / CSS / JS, frontend implementation, UI screenshots                                   |
