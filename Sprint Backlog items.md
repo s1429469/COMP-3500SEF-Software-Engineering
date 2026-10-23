@@ -21,7 +21,7 @@
 | Sprint 2 | Implementation  | Develop "My Parcels" page                        | [CHEN QIAOQIN]        | To Do  |                  |
 | Sprint 2 | Implementation  | Implement parcel inbound registration            | [member]        | To Do  |                  |
 | Sprint 2 | Implementation  | Build supervisor dashboard                       | [CHEN QIAOQIN]        | To Do  |                  |
-| Sprint 2 | Testing         | Write test cases for login and parcel query      | [LI Lili]        | To Do  |       3           |
+| Sprint 2 | Testing         | Write test cases for login and parcel query      | [LI Lili]        | Done  |       5           |
 
 ## Sprint 3 (Oct 28 - Nov 10)
 
@@ -32,7 +32,7 @@
 | Sprint 3 | Implementation  | Implement pickup verification                    | [CHEN QIAOQIN]        | To Do  |                  |
 | Sprint 3 | Implementation  | Add confetti celebration animation               | [CHEN QIAOQIN]        | To Do  |                  |
 | Sprint 3 | Documentation   | Write API documentation                          | [member]        | To Do  |                  |
-| Sprint 3 | Testing         | Prepare testing document                         | [LI Lili]        | To Do  |                  |
+| Sprint 3 | Testing         | Prepare testing document                         | [LI Lili]        | To Do   |                  |
 
 ## Sprint 4 (Nov 12 - Nov 26)
 
