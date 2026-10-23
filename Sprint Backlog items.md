@@ -21,7 +21,7 @@
 | Sprint 2 | Implementation  | Develop "My Parcels" page                        | [CHEN QIAOQIN]        | To Do  |                  |
 | Sprint 2 | Implementation  | Implement parcel inbound registration            | [member]        | To Do  |                  |
 | Sprint 2 | Implementation  | Build supervisor dashboard                       | [CHEN QIAOQIN]        | To Do  |                  |
-| Sprint 2 | Testing         | Write test cases for login and parcel query      | [LI Lili]        | Done  |       5           |
+| Sprint 2 | Testing         | Write test cases for login and parcel query      | [LI Lili]        | Done  |       5h           |
 
 ## Sprint 3 (Oct 23 - Nov 6)
 
