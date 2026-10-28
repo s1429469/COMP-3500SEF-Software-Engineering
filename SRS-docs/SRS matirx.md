@@ -27,7 +27,7 @@
 - Customer 的 `Menu` 是無功能的 `href="#"`；設定頁的 Change Password 按鈕沒有事件處理，需要加入交互功能。
 - 表單多數不是 `<form>`，Submit／Confirm 只是連結或無事件按鈕；沒有必填、純空白及 Email 格式驗證。
 - 3個登錄頁面整合為一個login 頁面。詳情查看：
-![圖片](/COMP-3500SEF-Software-Engineering/docs/SRS-DOCS/1.png)
+![圖片](/COMP-3500SEF-Software-Engineering/SRS-DOCS/1.png)
 - 1. 加入注冊功能，注冊功能只是開放給customer使用。staff和admin使用email login
 - 2. 右上角加入切換語言功能。客戶可以説隨意切換English,簡體中文，繁體中文 
 - 3. 加入判斷：用戶沒有輸入文字的時候，需要在inputbox下加入提示：`此字段不能為空或只填寫空白字符`；`This field cannot be empty or contain only whitespace.`
