@@ -29,10 +29,10 @@
 - 3個登錄頁面整合為一個login 頁面。詳情查看：
 ![圖片](1.png)
 - 1. 加入注冊功能，注冊功能只是開放給customer使用。staff和admin使用email login
-- 2. 右上角加入切換語言功能。客戶可以説隨意切換English,簡體中文，繁體中文 
+- 2. 右上角加入切換語言功能。客戶可以隨意切換English,簡體中文，繁體中文 
 - 3. 加入判斷：用戶沒有輸入文字的時候，需要在inputbox下加入提示：`此字段不能為空或只填寫空白字符`；`This field cannot be empty or contain only whitespace.`
 - 加入Register頁面/注冊頁面：需要包含用戶姓名，用戶電郵，用戶學號，密碼，及確認密碼
-![Register](image.png)密碼inputbox加入提示：至少8個字符
+![Register](image.png)密碼inputbox加入提示：至少8個字符;
     確認密碼Inputbox需要保證與密碼inputbox一致，否則提示：`The passwords do not match.`,`兩次輸入的密碼不正確。`
 
 ### 2.2 Customer 功能
@@ -81,12 +81,13 @@
 - Slot Management 的表格沒有交付功能，需要轉換為真正的表格，并且間距需要自動對齊。詳情如下：
 ![slot](11.png)
 1. Manage Date的日期可以調節，不可以選用當日過去的日期
-2. Edit和Delete功能可以點擊。點擊Edit --> 出現彈窗![slot1](/11.1.png)admin可以選擇日期，時間段（15分鐘），調整容量；點擊Delete ——> 出現彈窗![slot2](11.2.png)
+2. Edit和Delete功能可以點擊。點擊Edit --> 出現彈窗![slot1](11.1.png)admin可以選擇日期，時間段（15分鐘），調整容量；點擊Delete ——> 出現彈窗![slot2](11.2.png)
 admin需要雙重確認方可刪除，避免誤碰。
 3. 右上方add slot按鈕可以加入時間段，彈窗與slot1一致
 - slot management日期選擇需要阻擋過去時間，及重複時間段
 - slot management儲存在數據庫，需要後台交互
 - Shelf management 改成貨架配置產生器 + 網格 GUI。![shelf](13.png) 
+_ slot management和shelf management應該預留接口，從database獲取數據。
 1. Column(A-Z) 和 Rows（1-9）為下拉選單，位置碼采用`單字母（A-Z） + 列好(01-09) `
 2. 網格默認為6×5 網格；軸標、紅＝占用／灰＝空閒、圖例、點格切換。
 3. admin選擇Column(A-Z) 和 Rows（1-9）后可以點擊Generate Shelves生成新的網格。客戶端需要同步更新！
