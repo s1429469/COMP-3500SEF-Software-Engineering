@@ -23,10 +23,11 @@
 
 - Customer、Staff、Admin 分別使用三個靜態登入頁；Login 實際是普通連結，無帳密驗證、會話、角色導向或鎖定。
 - 根目錄 `index.html` 直接列出全部角色頁面，任何人均可開啟 Staff／Admin URL。
-- 沒有 Customer 註冊、OTP（後端處理）、登出、修改密碼或角色存取控制。
+- 語言系統無效，前端應該實現3種語言轉換。`<input type="text" value="English ▼">`改爲`<select>`作爲下拉式選單供用戶選擇，減少操作步驟。**注意**:選單不應該超出用戶設備的界面大小！
+- 沒有 Customer 註冊、OTP（後端處理）、登出、修改密碼或角色存取控制。需要預留接口鏈接後端處理。
 - Customer 的 `Menu` 是無功能的 `href="#"`；設定頁的 Change Password 按鈕沒有事件處理，需要加入交互功能。
 - 表單多數不是 `<form>`，Submit／Confirm 只是連結或無事件按鈕；沒有必填、純空白及 Email 格式驗證。
-- 3個登錄頁面整合為一個login 頁面。詳情查看：
+-根目錄 `index.html` 應該改爲單一login入口。用戶需要通過login/register來進入所屬端口頁面。詳情查看：
 ![圖片](1.png)
 - 1. 加入注冊功能，注冊功能只是開放給customer使用。staff和admin使用email login
 - 2. 右上角加入切換語言功能。客戶可以隨意切換English,簡體中文，繁體中文 
@@ -41,6 +42,7 @@
 
 - My Parcels、Parcel Detail、Pickup History 均為固定示例；沒有按登入帳戶隔離資料、搜尋、完整狀態歷史或空結果狀態，需要與後端鏈接
 - Book Pickup 固定顯示 `12 Oct`、`14:00–16:00`，並非 SRS 要求的 15 分鐘時段；沒有七天日期選擇、剩餘容量、滿額狀態。
+- 所有頁面內容硬編碼在 HTML，沒有預留資料接口。
 - `Awaiting arrival` 包裹仍可勾選預約，不符合 Ready 包裹才可預約的用例前置條件。
 - Home 的 Manage Booking 只是重新進入 Book Pickup；沒有取消、改期、確認或容量釋放流程。
 - Home頁面缺少進入Notification的入口。
@@ -58,6 +60,7 @@
 - Setting 功能的change Password加入修改密碼彈窗：
 ![book](14.png)
 包括現有密碼，修改密碼和確認新密碼。修改密碼需要留有後台接口，修改數據庫密碼。不單只是前端頁面的修改！
+- booking management的slot date, slot time, 資料包括需要做接口。而不是純前端資料。
 ### 2.3 Staff 功能
 
 - Parcel Check-in 與 Shelf Assignment 幾乎是重複頁面；掃描區、Confirm 和 Register Parcel 都沒有業務處理。
@@ -70,11 +73,11 @@
 ![shelf](10.png)
 - 加入GUI shelf assignment:「6×5 字母×數字網格 + 紅＝占用／灰＝空閒 + 點選寫回文字框 + Admin 改欄列數重繪」字母為A-Z(默認A-F) 數字為01-09 (默認01-05) Staff點擊GUI后，下方inputbox自動顯示shelf location。
 - Today's Bookings 的狀態加入篩選功能。點擊All, Upcoming, In Progress, Completed可以分別篩選下方的Booking list
-- 加入Desktop的響應式設計。現有設計只保留了平板的響應式設計。
+- 加入Desktop的響應式設計。現有設計只保留了平板的響應式設計。平板端參數參考 (768px - 1023px)	Desktop端參數參考 (1024px 以上)
 - staff-dashboard應該加入 QR Verification和Parcel LookUp的兩個入口。Dashboard 總共應該有6個button 入口前往不同頁面。
 ### 2.4 Admin 功能
 
-- Reports & Logs 沒有 Slot Management／Shelf Management 入口；管理頁存在但不易從主流程到達。
+- Reports & Logs 沒有 Slot Management／Shelf Management 入口；管理頁存在但不能從主流程到達。
 - Audit Log 的 Date Range、Actor、Action Type 只是文字，沒有輸入控制、結果、分頁或可用 CSV 匯出。
 - Daily Summary 的 Select Date 是無功能按鈕，摘要數字固定。
 ###### 建議加入補缺功能：
