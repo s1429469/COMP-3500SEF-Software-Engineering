@@ -33,7 +33,9 @@
 - 3. 加入判斷：用戶沒有輸入文字的時候，需要在inputbox下加入提示：`此字段不能為空或只填寫空白字符`；`This field cannot be empty or contain only whitespace.`
 - 加入Register頁面/注冊頁面：需要包含用戶姓名，用戶電郵，用戶學號，密碼，及確認密碼
 ![Register](image.png)密碼inputbox加入提示：至少8個字符;
-    確認密碼Inputbox需要保證與密碼inputbox一致，否則提示：`The passwords do not match.`,`兩次輸入的密碼不正確。`
+    - 確認密碼Inputbox需要保證與密碼inputbox一致，否則提示：`The passwords do not match.`,`兩次輸入的密碼不正確。`
+    - 密碼不應以明文形式出現在前端，後端，數據庫中。需要透過加密(e.g. hash)防止密碼泄露。
+    - 郵件輸入應該有email判斷，防止輸入無效信息。至少符合 "xxx@xxx.xxx" 這樣的英數字串形式！前端應該透過正規表示式參數驗證：`<input type="email" required="required" pattern="[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$"/>`
 
 ### 2.2 Customer 功能
 
