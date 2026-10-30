@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S-05 Today's Bookings – MU88 Parcel</title>
+<link rel="stylesheet" href="../assets/css/common.css">
+</head>
+<body>
+<div class="app staff">
+  <main class="staff-main">
+    <div class="s-head">
+      <a class="back-link" href="s02-dashboard.html">← Back</a>
+    </div>
+    <h1 class="staff-title">Today's Booking</h1>
+
+    <div class="tabs" role="group" aria-label="Booking status">
+      <button type="button" class="tab active" data-booking-filter="all" aria-pressed="true" aria-controls="booking-list">All</button>
+      <button type="button" class="tab" data-booking-filter="upcoming" aria-pressed="false" aria-controls="booking-list">Upcoming</button>
+      <button type="button" class="tab" data-booking-filter="inprogress" aria-pressed="false" aria-controls="booking-list">In Progress</button>
+      <button type="button" class="tab" data-booking-filter="completed" aria-pressed="false" aria-controls="booking-list">Completed</button>
+    </div>
+
+    <div class="slot-list" id="booking-list">
+      <div class="slot-row" data-booking-status="upcoming">
+        <div class="slot-card">
+          <p class="time">10:00-10:15</p>
+          <p class="sub">3 bookings, 5 parcels</p>
+        </div>
+        <span class="badge upcoming">Upcoming</span>
+      </div>
+      <div class="slot-row" data-booking-status="inprogress">
+        <div class="slot-card">
+          <p class="time">10:15-10:30</p>
+          <p class="sub">2 bookings, 4 parcels</p>
+        </div>
+        <span class="badge inprogress">In Progress</span>
+      </div>
+      <div class="slot-row" data-booking-status="completed">
+        <div class="slot-card">
+          <p class="time">10:30-10:45</p>
+          <p class="sub">4 bookings, 6 parcels</p>
+        </div>
+        <span class="badge completed">Completed</span>
+      </div>
+      <div class="slot-row" data-booking-status="noshow">
+        <div class="slot-card">
+          <p class="time">10:45-11:00</p>
+          <p class="sub">1 booking, 1 parcel</p>
+        </div>
+        <span class="badge noshow">No-show</span>
+      </div>
+    </div>
+    <p id="booking-empty" role="status" data-i18n="No bookings match this status." hidden>No bookings match this status.</p>
+  </main>
+</div>
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/demo.js"></script>
+</body>
+</html>

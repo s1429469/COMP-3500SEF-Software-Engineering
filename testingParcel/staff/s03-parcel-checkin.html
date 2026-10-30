@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S-03 Parcel Check-in – MU88 Parcel</title>
+<link rel="stylesheet" href="../assets/css/common.css">
+</head>
+<body>
+<div class="app staff">
+  <main class="staff-main">
+    <div class="s-head">
+      <a class="back-link" href="s02-dashboard.html">← Back</a>
+    </div>
+    <h1 class="staff-title">Parcel Check-in</h1>
+
+    <div class="intake-grid">
+      <section class="intake-panel" aria-label="Parcel Check-in">
+        <div class="scan-panel">Scan barcode here</div>
+        <label class="or-caption" for="tracking-number">Or enter tracking number manually</label>
+        <input id="tracking-number" class="s-input" type="text" placeholder="Tracking number" required>
+        <button class="btn-green" type="button" data-validate="#tracking-number">Confirm</button>
+      </section>
+      <section class="intake-panel" aria-labelledby="shelf-heading">
+        <h2 class="s-section" id="shelf-heading">Assign Shelf Location</h2>
+        <p class="shelf-instruction">Choose an available shelf or enter a shelf location manually.</p>
+        <div class="shelf-legend" aria-label="Shelf status legend"><span><i class="shelf-swatch occupied"></i> Occupied</span><span><i class="shelf-swatch available"></i> Available</span></div>
+        <div class="shelf-picker" data-shelf-picker aria-label="Shelf location map"></div>
+        <label class="field-label" for="shelf-location">Shelf:</label>
+        <input id="shelf-location" class="s-input" type="text" placeholder="e.g. A-01" data-shelf-location required>
+        <button class="btn-green" type="button" data-validate=".s-input">Register Parcel</button>
+      </section>
+    </div>
+  </main>
+</div>
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/demo.js"></script>
+</body>
+</html>

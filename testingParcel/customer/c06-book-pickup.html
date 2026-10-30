@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C-06 Book Pickup – MU88 Parcel</title>
+<link rel="stylesheet" href="../assets/css/common.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <span class="logo">MU88 PARCEL</span>
+    <a class="menu-link" href="#">Menu</a>
+  </header>
+  <main>
+    <h1 class="page-title">Book Pickup</h1>
+
+    <form id="booking-form" class="booking-form">
+      <h2 class="section">Select parcel:</h2>
+      <label class="check"><input id="ready-parcel" name="parcel" type="checkbox" value="TP2026001"> TP2026001 (Ready for collection)</label>
+      <label class="check unavailable-parcel"><input type="checkbox" value="TP2026002" disabled> TP2026002 (Awaiting arrival) <span>Not available for booking</span></label>
+
+      <h2 class="section">Select date and time slot:</h2>
+      <label class="booking-date-field" for="pickup-date">Pickup date</label>
+      <input id="pickup-date" class="booking-date-input" name="date" type="date" required>
+      <p class="booking-window-hint">Bookings are available for today and the next 6 days.</p>
+      <p class="booking-window-hint"><strong>Office hours: 09:00–20:00</strong> · 24-hour time</p>
+
+      <button class="btn time-picker-trigger" id="choose-time-slot" type="button">Choose time slot</button>
+      <div class="selected-slot" data-selected-slot role="status">No time slot selected.</div>
+      <p class="form-message" id="booking-message" role="alert" aria-live="polite"></p>
+
+      <button class="btn green" type="submit">Confirm Booking</button>
+      <a class="btn" href="c02-home.html">Cancel</a>
+    </form>
+
+    <dialog class="time-slot-dialog" id="time-slot-dialog" aria-labelledby="time-slot-title">
+      <div class="time-slot-head">
+        <div><h2 id="time-slot-title">Available time slots</h2><p data-slot-date></p></div>
+        <button class="dialog-close" type="button" data-close-time-dialog aria-label="Close">×</button>
+      </div>
+      <p class="time-slot-help">Select a 15-minute pickup window. Remaining capacity updates for each time.</p>
+      <div class="time-slot-grid" data-time-slot-grid></div>
+      <p class="form-message" data-time-slot-empty hidden>No available time slots for this date.</p>
+    </dialog>
+  </main>
+  <footer>MU88 Parcel Service</footer>
+</div>
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A-06 Slot Management – MU88 Parcel</title>
+<link rel="stylesheet" href="../assets/css/common.css">
+</head>
+<body>
+<div class="app admin">
+  <main class="admin-main">
+    <a class="admin-back" href="a02-reports-logs.html">← Back</a>
+
+    <div class="admin-head-row">
+      <h1 class="admin-title align-left" style="margin:0;">Slot Management</h1>
+      <button class="a-btn-green" type="button" data-add-slot>+ Add Slot</button>
+    </div>
+
+    <div class="slot-admin-toolbar">
+      <label for="slot-management-date">Manage date</label>
+      <input id="slot-management-date" type="date" required>
+    </div>
+    <p class="form-message slot-admin-message" data-slot-admin-message role="status" aria-live="polite"></p>
+
+    <div class="admin-table-scroll" tabindex="0" aria-label="Time slot table">
+      <table class="slot-management-table">
+        <thead><tr><th scope="col">Date</th><th scope="col">Start Time</th><th scope="col">End Time</th><th scope="col">Capacity</th><th scope="col">Booked</th><th scope="col">Actions</th></tr></thead>
+        <tbody data-slot-table-body></tbody>
+      </table>
+    </div>
+    <p data-slot-table-empty hidden>No time slots for this date.</p>
+  </main>
+</div>
+
+<dialog class="booking-action-dialog slot-editor-dialog" id="slot-editor-dialog" aria-labelledby="slot-editor-title">
+  <h2 id="slot-editor-title">Add Slot</h2>
+  <form id="slot-editor-form" class="account-form">
+    <label for="slot-date">Date</label><input id="slot-date" type="date" required>
+    <label for="slot-start">Start Time</label><select id="slot-start" required></select>
+    <label for="slot-end">End Time</label><input id="slot-end" type="time" readonly aria-readonly="true">
+    <label for="slot-capacity">Capacity</label><input id="slot-capacity" type="number" min="0" step="1" value="50" required>
+    <p class="slot-capacity-warning" data-slot-capacity-warning role="status" hidden>Capacity is below the booked count. Customer availability will be 0.</p>
+    <p class="form-message" data-slot-editor-message role="alert" aria-live="polite"></p>
+    <div class="dialog-actions"><button class="btn" type="button" data-close-slot-editor>Cancel</button><button class="btn green" type="submit">Save Slot</button></div>
+  </form>
+</dialog>
+
+<dialog class="booking-action-dialog" id="slot-delete-dialog" aria-labelledby="slot-delete-title">
+  <h2 id="slot-delete-title">Confirm slot deletion</h2>
+  <p>Are you sure you want to delete this time slot?</p>
+  <p data-slot-delete-summary></p>
+  <p class="form-message" data-slot-delete-message role="alert" aria-live="polite"></p>
+  <div class="dialog-actions"><button class="btn" type="button" data-cancel-slot-delete>Cancel</button><button class="btn danger" type="button" data-confirm-slot-delete>Delete Slot</button></div>
+</dialog>
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/demo.js"></script>
+</body>
+</html>

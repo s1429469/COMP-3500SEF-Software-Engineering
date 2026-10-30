@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A-07 Shelf Management – MU88 Parcel</title>
+<link rel="stylesheet" href="../assets/css/common.css">
+</head>
+<body>
+<div class="app admin">
+  <main class="admin-main">
+    <a class="admin-back" href="a02-reports-logs.html">← Back</a>
+
+    <div class="admin-head-row">
+      <h1 class="admin-title align-left" style="margin:0;">Shelf Management</h1>
+    </div>
+
+    <section class="shelf-admin-panel" aria-labelledby="shelf-layout-heading">
+      <h2 id="shelf-layout-heading">Shelf Layout</h2>
+      <p>Letters run horizontally and numbers run vertically. Shelf locations are generated automatically in A-01 format.</p>
+      <form class="shelf-config" id="shelf-config-form">
+        <label for="shelf-columns">Columns (A–Z)</label>
+        <select id="shelf-columns" name="columns" required></select>
+        <label for="shelf-rows">Rows (1–9)</label>
+        <select id="shelf-rows" name="rows" required></select>
+        <button class="a-btn-green" type="submit">Generate Shelves</button>
+      </form>
+      <p class="form-message settings-message" data-shelf-config-message role="status" aria-live="polite"></p>
+      <div class="shelf-legend" aria-label="Shelf status legend"><span><i class="shelf-swatch occupied"></i> Occupied</span><span><i class="shelf-swatch available"></i> Available</span></div>
+      <div class="shelf-picker admin-shelf-picker" data-shelf-admin-grid aria-label="Generated shelf layout"></div>
+    </section>
+  </main>
+</div>
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/demo.js"></script>
+</body>
+</html>

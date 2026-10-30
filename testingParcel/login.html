@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login – MU88 Parcel</title>
+<link rel="stylesheet" href="assets/css/common.css">
+<script src="assets/js/auth.js" defer></script>
+<script src="assets/js/i18n.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+</head>
+<body>
+<div class="app auth-app">
+  <header class="auth-header"><a class="logo" href="login.html">MU88 PARCEL</a><label class="language-control"><span>Language</span><select data-language-select aria-label="Language"><option value="en">English</option><option value="zh-Hant">繁體中文</option><option value="zh-Hans">简体中文</option></select></label></header>
+  <main class="auth-main">
+    <h1 class="page-title">Login</h1>
+    <p class="muted">One account portal for customers, staff and administrators.</p>
+    <form id="login-form" class="account-form">
+      <label for="email">Email</label><input id="email" name="email" type="email" autocomplete="username" required maxlength="254">
+      <label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required>
+      <p class="form-message" id="auth-message" role="status" aria-live="polite"></p>
+      <button class="btn green" type="submit">Login</button>
+    </form>
+    <p class="auth-switch"><span>New customer?</span> <a href="register.html">Register</a></p>
+    <details class="demo-accounts"><summary>Demo accounts</summary><dl><dt>Customer</dt><dd>student@mu88.com</dd><dt>Staff</dt><dd>staff@mu88.com</dd><dt>Admin</dt><dd>admin@mu88.com</dd></dl><p>Demo password: Demo1234!</p></details>
+    <p class="prototype-note">Browser-only prototype. Use a demo password; account data stays in this browser.</p>
+  </main>
+  <footer>MU88 Parcel Service</footer>
+</div>
+</body>
+</html>
