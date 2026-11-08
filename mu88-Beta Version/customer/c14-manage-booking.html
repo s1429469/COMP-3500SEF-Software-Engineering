@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C-14 Manage Booking – MU88 Parcel</title>
+<link rel="stylesheet" href="../assets/css/common.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <span class="logo">MU88 PARCEL</span>
+    <a class="menu-link" href="#">Menu</a>
+  </header>
+  <main>
+    <h1 class="page-title">Manage Booking</h1>
+    <p>Select your current booking to cancel or change it.</p>
+    <p id="no-booking-msg" style="display:none;">You currently have no active booking.</p>
+
+    <div class="booking-card" id="booking-card">
+      <div class="row1"><span>TP2026001</span><span id="b-date">28 Oct 2026</span></div>
+      <div class="row2"><span id="b-time">14:30–14:45</span><span class="badge-scheduled" id="b-status">Scheduled</span></div>
+    </div>
+
+    <button class="btn" type="button" id="go-book">Book Pickup</button>
+    <a class="btn" href="c02-home.html">Back to Home</a>
+  </main>
+  <footer>MU88 Parcel Service</footer>
+</div>
+
+<!-- mockup 105.png: click a booking -> cancel / reschedule -->
+<div class="modal-backdrop" id="mb-backdrop">
+  <div class="modal" role="dialog" aria-modal="true">
+    <h2>Manage booking</h2>
+    <p class="modal-sub" id="mb-sub">TP2026001 · 28 Oct 2026 · 14:30–14:45</p>
+    <div class="modal-actions" style="flex-direction:column;">
+      <button class="btn red" type="button" id="mb-cancel">Cancel booking</button>
+      <button class="btn green" type="button" id="mb-reschedule">Reschedule</button>
+      <button class="btn" type="button" id="mb-back">Back</button>
+    </div>
+  </div>
+</div>
+
+<!-- reschedule: pick a new slot (same grid as C-06) -->
+<div class="modal-backdrop slot-grid-modal" id="slot-backdrop">
+  <div class="modal" role="dialog" aria-modal="true">
+    <h2>Choose new time slot</h2>
+    <p class="date-hint" style="margin-bottom:10px;">Pickup date <input type="date" id="slot-date"></p>
+    <div class="slot-grid" id="slot-grid"></div>
+    <div class="modal-actions">
+      <button class="btn" type="button" id="slot-close">Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/demo.js?v=3"></script>
+<script src="../assets/js/customer-menu.js"></script>
+<script>
+(function () {
+  var OPEN_MIN = 9 * 60, CLOSE_MIN = 20 * 60, STEP = 15;
+
+  /* booking state; demo data first, real data comes from C-06.
+   * TODO(BE): load/cancel/reschedule through the bookings API. */
+  var booking;
+  try { booking = JSON.parse(localStorage.getItem('mu88-booking') || 'null'); } catch (e) {}
+  if (!booking) booking = { parcels: ['TP2026001'], date: '2026-10-28', start: '14:30', end: '14:45' };
+
+  var card = document.getElementById('booking-card');
+  var noMsg = document.getElementById('no-booking-msg');
+  var mbBackdrop = document.getElementById('mb-backdrop');
+  var slotBackdrop = document.getElementById('slot-backdrop');
+  var grid = document.getElementById('slot-grid');
+  var dateInput = document.getElementById('slot-date');
+
+  function fmt(d) {
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function niceDate(s) {
+    var p = s.split('-');
+    return p[2] + ' ' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][parseInt(p[1], 10) - 1] + ' ' + p[0];
+  }
+
+  function render() {
+    if (booking.cancelled) {
+      card.style.display = 'none';
+      noMsg.style.display = 'block';
+      return;
+    }
+    card.style.display = 'block';
+    noMsg.style.display = 'none';
+    document.getElementById('b-date').textContent = niceDate(booking.date);
+    document.getElementById('b-time').textContent = booking.start + '–' + booking.end;
+    document.getElementById('mb-sub').textContent =
+      booking.parcels.join(', ') + ' · ' + niceDate(booking.date) + ' · ' + booking.start + '–' + booking.end;
+  }
+  render();
+
+  card.addEventListener('click', function () {
+    if (booking.cancelled) return;
+    mbBackdrop.classList.add('show');
+  });
+  document.getElementById('mb-back').addEventListener('click', function () { mbBackdrop.classList.remove('show'); });
+  mbBackdrop.addEventListener('click', function (e) { if (e.target === mbBackdrop) mbBackdrop.classList.remove('show'); });
+
+  document.getElementById('mb-cancel').addEventListener('click', function () {
+    /* Cancel releases the reservation and invalidates the QR (FR-22).
+     * TODO(BE): DELETE /api/bookings/{id}. */
+    booking.cancelled = true;
+    try { localStorage.setItem('mu88-booking', JSON.stringify(booking)); } catch (e) {}
+    mbBackdrop.classList.remove('show');
+    render();
+  });
+
+  /* ---- reschedule flow ---- */
+  document.getElementById('mb-reschedule').addEventListener('click', function () {
+    mbBackdrop.classList.remove('show');
+    var t = new Date();
+    dateInput.min = fmt(t);
+    dateInput.max = fmt(new Date(t.getTime() + 6 * 86400000));
+    dateInput.value = fmt(t);
+    renderGrid();
+    slotBackdrop.classList.add('show');
+  });
+
+  var DEMO_FULL = { '12:00': true, '13:00': true };
+
+  function hhmm(min) {
+    return String(Math.floor(min / 60)).padStart(2, '0') + ':' + String(min % 60).padStart(2, '0');
+  }
+  function isPast(dateStr, startMin) {
+    var now = new Date();
+    return dateStr === fmt(now) && startMin <= now.getHours() * 60 + now.getMinutes();
+  }
+  function renderGrid() {
+    grid.innerHTML = '';
+    for (var m = OPEN_MIN; m + STEP <= CLOSE_MIN; m += STEP) {
+      var s = hhmm(m), e = hhmm(m + STEP);
+      var cell = document.createElement('button');
+      cell.type = 'button';
+      cell.className = 'slot-cell';
+      var off = isPast(dateInput.value, m) || DEMO_FULL[s];
+      if (off) {
+        cell.classList.add('off');
+        cell.innerHTML = '<span class="t">' + s + '–' + e + '</span><span class="s">Unavailable</span>';
+      } else {
+        cell.innerHTML = '<span class="t">' + s + '–' + e + '</span><span class="s">50 / 50 slots</span>';
+        cell.addEventListener('click', function () {
+          var parts = this.dataset.start.split(':');
+          var newStart = this.dataset.start;
+          var newEnd = hhmm(parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10) + STEP);
+          /* keep the old booking until the new one is confirmed (FR-22) */
+          booking.date = dateInput.value;
+          booking.start = newStart;
+          booking.end = newEnd;
+          booking.cancelled = false;
+          try { localStorage.setItem('mu88-booking', JSON.stringify(booking)); } catch (e2) {}
+          slotBackdrop.classList.remove('show');
+          render();
+        });
+      }
+      cell.dataset.start = s;
+      grid.appendChild(cell);
+    }
+  }
+  dateInput.addEventListener('change', renderGrid);
+  document.getElementById('slot-close').addEventListener('click', function () { slotBackdrop.classList.remove('show'); });
+  slotBackdrop.addEventListener('click', function (e) { if (e.target === slotBackdrop) slotBackdrop.classList.remove('show'); });
+})();
+</script>
+</body>
+</html>

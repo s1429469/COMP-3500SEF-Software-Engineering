@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S-03 Parcel Intake – MU88 Parcel</title>
+<link rel="stylesheet" href="../assets/css/common.css">
+</head>
+<body>
+<div class="app staff" style="width:min(1150px,100%);background:#FFFFFF;">
+  <main class="admin-main" style="padding-top:18px;">
+    <a class="admin-back" href="s02-dashboard.html">← Back</a>
+    <h1 class="admin-title align-left" style="margin-bottom:26px;">Parcel Check-in</h1>
+
+    <div class="intake-cols">
+      <!-- left: identify the parcel -->
+      <section class="intake-card">
+        <div class="scan-zone" id="scan-zone">Scan barcode here</div>
+
+        <p class="muted">Or enter tracking number manually</p>
+        <div class="field">
+          <input class="text-input" type="text" id="tracking" placeholder="Tracking number">
+          <p class="field-error"></p>
+        </div>
+        <button class="btn-dark-green" type="button" id="confirm-tracking" style="width:auto;padding:12px 40px;">Confirm</button>
+        <div class="intake-result" id="tracking-result"></div>
+      </section>
+
+      <!-- right: assign a shelf location -->
+      <section class="intake-card">
+        <h2>Assign Shelf Location</h2>
+        <p class="muted">Choose an available shelf or enter a shelf location manually.</p>
+        <div id="shelf-grid"></div>
+        <div class="field" style="margin-top:16px;">
+          <label for="shelf">Shelf</label>
+          <input class="text-input" type="text" id="shelf" placeholder="e.g. A-01">
+          <p class="field-error"></p>
+        </div>
+        <button class="btn-dark-green" type="button" id="register-parcel" style="width:auto;padding:12px 40px;">Register Parcel</button>
+        <div class="intake-result" id="register-result"></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/grid-picker.js"></script>
+<script src="../assets/js/demo.js?v=3"></script>
+<script>
+(function () {
+  /* Shelf layout: Admin configures it in A-07; Staff reads the same layout.
+   * Occupied = parcels stored (registered here) + admin-blocked locations.
+   * TODO(BE): fetch occupied cells from the database instead of localStorage. */
+  var layout = MU88.loadShelfLayout() || { cols: 6, rows: 5, occupied: ['A-01', 'C-03', 'F-05'] };
+  var blocked = [];
+  try { blocked = JSON.parse(localStorage.getItem('mu88-shelf-blocked') || '[]'); } catch (e) {}
+  blocked.forEach(function (code) {
+    if (layout.occupied.indexOf(code) === -1) layout.occupied.push(code);
+  });
+  var tracked = null;          // tracking number confirmed in step 1
+
+  var tracking = document.getElementById('tracking');
+  var shelf = document.getElementById('shelf');
+  var trackingResult = document.getElementById('tracking-result');
+  var registerResult = document.getElementById('register-result');
+
+  var grid = MU88.renderShelfGrid(document.getElementById('shelf-grid'), {
+    cols: layout.cols,
+    rows: layout.rows,
+    occupied: layout.occupied,
+    mode: 'pick',
+    onSelect: function (code) { MU88.clearFieldError(shelf); shelf.value = code; }
+  });
+
+  [tracking, shelf].forEach(function (el) {
+    el.addEventListener('input', function () { MU88.clearFieldError(el); });
+  });
+
+  document.getElementById('confirm-tracking').addEventListener('click', function () {
+    trackingResult.className = 'intake-result';
+    if (MU88.isBlank(tracking.value)) {
+      MU88.setFieldError(tracking, 'empty');
+      return;
+    }
+    tracked = tracking.value.trim().toUpperCase();
+    trackingResult.className = 'intake-result show';
+    trackingResult.innerHTML = '<span class="ok">Tracking number accepted: ' + tracked + '</span>';
+    /* TODO(BE): look up / create the parcel record for this tracking number. */
+  });
+
+  document.getElementById('register-parcel').addEventListener('click', function () {
+    registerResult.className = 'intake-result';
+    if (!tracked) {
+      registerResult.className = 'intake-result show';
+      registerResult.innerHTML = '<span class="fail">Confirm the tracking number first.</span>';
+      return;
+    }
+    if (MU88.isBlank(shelf.value)) {
+      MU88.setFieldError(shelf, 'empty');
+      return;
+    }
+    var code = shelf.value.trim().toUpperCase();
+    if (!/^[A-Z]-\d{2}$/.test(code) || code.charCodeAt(0) - 65 >= layout.cols || parseInt(code.slice(2), 10) > layout.rows) {
+      registerResult.className = 'intake-result show';
+      registerResult.innerHTML = '<span class="fail">Shelf location is out of range.</span>';
+      return;
+    }
+    if (layout.occupied.indexOf(code) !== -1) {
+      registerResult.className = 'intake-result show';
+      registerResult.innerHTML = '<span class="fail">' + code + ' is occupied. Pick another shelf.</span>';
+      return;
+    }
+    layout.occupied.push(code);
+    MU88.saveShelfLayout(layout);
+    grid.grid.querySelector('[data-code="' + code + '"]').classList.add('occupied');
+    registerResult.className = 'intake-result show';
+    registerResult.innerHTML = '<span class="ok">Parcel registered: ' + tracked + ' → ' + code + '</span>';
+    tracked = null;
+    tracking.value = '';
+    shelf.value = '';
+    /* TODO(BE): POST /api/parcels {trackingNumber, shelf} and notify the customer. */
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+server:
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: mu88-backend
+  profiles:
+    default: local
+  sql:
+    init:
+      mode: never
+  servlet:
+    multipart:
+      max-file-size: 2MB
+      max-request-size: 3MB
+  mail:
+    host: ${MU88_SMTP_HOST:}
+    port: ${MU88_SMTP_PORT:587}
+    username: ${MU88_SMTP_USERNAME:}
+    password: ${MU88_SMTP_PASSWORD:}
+    properties:
+      mail.smtp.auth: ${MU88_SMTP_AUTH:true}
+      mail.smtp.starttls.enable: ${MU88_SMTP_TLS:true}
+      mail.smtp.connectiontimeout: 5000
+      mail.smtp.timeout: 5000
+      mail.smtp.writetimeout: 5000
+
+mu88:
+  frontend:
+    root: ${MU88_FRONTEND_ROOT:}
+  mail:
+    from: ${MU88_SMTP_FROM:noreply@mu88.local}
+  cors:
+    origins: ${MU88_FRONTEND_ORIGINS:http://127.0.0.1:8080,http://localhost:8080}

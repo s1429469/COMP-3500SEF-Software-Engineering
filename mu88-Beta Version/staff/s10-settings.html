@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S-10 Settings – MU88 Parcel</title>
+<link rel="stylesheet" href="../assets/css/common.css">
+</head>
+<body>
+<div class="app staff">
+  <main class="staff-main">
+    <div class="s-head">
+      <a class="back-link" href="s02-dashboard.html">← Back</a>
+    </div>
+    <h1 class="staff-title">Settings</h1>
+
+    <div class="field-box">
+      <p>Name:</p>
+      <p class="val">Chris Wong</p>
+    </div>
+    <div class="field-box">
+      <p>Email:</p>
+      <p class="val">chris@example.com</p>
+    </div>
+    <div class="field-box">
+      <p>Phone:</p>
+      <p class="val">1234 5678</p>
+    </div>
+    <div class="field-box">
+      <p>Language:</p>
+      <select class="lang-select settings-lang-select" data-i18n-select aria-label="Language"></select>
+    </div>
+    <div class="field-box">
+      <p>Password:</p>
+      <button class="btn-green" type="button" id="change-pw" style="margin:10px auto 0;">Change Password</button>
+    </div>
+
+    <button class="btn-green" type="button" id="save-changes">Save Change</button>
+  </main>
+</div>
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/demo.js?v=3"></script>
+<script>
+  MU88.bindLangSelects();
+  MU88.applyLang();
+  /* TODO(BE): persist profile + language preference; verify current password
+   * and update the password hash in the database. */
+  document.getElementById('change-pw').addEventListener('click', function () {
+    MU88.openChangePassword(function (cur) {
+      return cur === MU88.DEMO_PW ? null : 'curPwWrong';
+    });
+  });
+</script>
+</body>
+</html>
