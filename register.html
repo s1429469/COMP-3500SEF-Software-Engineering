@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Register – MU88 Parcel</title>
+<link rel="stylesheet" href="assets/css/common.css">
+</head>
+<body>
+<div class="app auth">
+  <header class="auth-topbar">
+    <span class="logo">MU88 PARCEL</span>
+    <span class="lang-row"><span>Language</span>
+      <select class="lang-select" data-i18n-select aria-label="Language"></select>
+    </span>
+  </header>
+  <main class="auth-main">
+    <h1 class="auth-title">Create a customer account</h1>
+    <p class="auth-sub">Registration is open to customers only. Staff and administrator accounts are provided by the service.</p>
+
+    <form id="register-form" novalidate>
+      <div class="field">
+        <label for="name">Name</label>
+        <input class="text-input" type="text" id="name" autocomplete="name">
+        <p class="field-error"></p>
+      </div>
+      <div class="field">
+        <label for="student-id">Student ID</label>
+        <input class="text-input" type="text" id="student-id">
+        <p class="field-error"></p>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input class="text-input" type="email" id="email" autocomplete="email">
+        <p class="field-error"></p>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input class="text-input" type="password" id="password" autocomplete="new-password">
+        <p class="field-hint">At least 8 characters.</p>
+        <p class="field-error"></p>
+      </div>
+      <div class="field">
+        <label for="confirm">Confirm password</label>
+        <input class="text-input" type="password" id="confirm" autocomplete="new-password">
+        <p class="field-error"></p>
+      </div>
+      <button class="btn-dark-green" type="submit">Register</button>
+    </form>
+
+    <p class="auth-switch">Already have an account? <a href="login.html">Login</a></p>
+  </main>
+  <footer>MU88 Parcel Service</footer>
+</div>
+
+<!-- OTP verification modal (demo; real code is emailed by the backend) -->
+<div class="modal-backdrop" id="otp-backdrop">
+  <div class="modal" role="dialog" aria-modal="true">
+    <h2>Email verification</h2>
+    <p class="modal-sub otp-sent-msg">A verification code has been sent to your email.</p>
+    <input class="otp-input" id="otp-input" inputmode="numeric" maxlength="6" placeholder="······">
+    <p class="otp-error" id="otp-error"></p>
+    <p class="otp-resend">
+      <span id="otp-resend-txt"></span>
+      <button type="button" id="otp-resend-btn"></button>
+    </p>
+    <p class="otp-hint">The code expires in 10 minutes.</p>
+    <div class="modal-actions">
+      <button class="btn" type="button" id="otp-cancel">Cancel</button>
+      <button class="btn green" type="button" id="otp-verify">Verify</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/auth.js"></script>
+<script>
+(function () {
+  MU88.bindLangSelects();
+  MU88.applyLang();
+  document.querySelector('.otp-sent-msg').textContent = MU88.t('otpSent');
+
+  var form = document.getElementById('register-form');
+  var name = document.getElementById('name');
+  var studentId = document.getElementById('student-id');
+  var email = document.getElementById('email');
+  var password = document.getElementById('password');
+  var confirm = document.getElementById('confirm');
+  MU88.bindBlankOnBlur(form);
+
+  /* demo OTP code; TODO(BE): server generates, emails and stores the code */
+  var OTP_DEMO = '123456';
+  var RESEND_SECONDS = 60;
+
+  var backdrop = document.getElementById('otp-backdrop');
+  var otpInput = document.getElementById('otp-input');
+  var otpError = document.getElementById('otp-error');
+  var resendBtn = document.getElementById('otp-resend-btn');
+  var resendTxt = document.getElementById('otp-resend-txt');
+  var resendTimer = null;
+  var resendLeft = 0;
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    MU88.resetFormErrors(form);
+    var ok = true;
+    if (MU88.isBlank(name.value)) ok = MU88.setFieldError(name, 'empty');
+    if (MU88.isBlank(studentId.value)) ok = MU88.setFieldError(studentId, 'empty');
+    if (MU88.isBlank(email.value)) ok = MU88.setFieldError(email, 'empty');
+    else if (!MU88.validEmail(email.value)) ok = MU88.setFieldError(email, 'badEmail');
+    if (MU88.isBlank(password.value)) ok = MU88.setFieldError(password, 'empty');
+    else if (password.value.length < 8) ok = MU88.setFieldError(password, 'pwShort');
+    if (MU88.isBlank(confirm.value)) ok = MU88.setFieldError(confirm, 'empty');
+    else if (confirm.value !== password.value) ok = MU88.setFieldError(confirm, 'pwMismatch');
+    if (!ok) return;
+
+    openOtp();
+  });
+
+  function startResendCountdown() {
+    resendLeft = RESEND_SECONDS;
+    resendBtn.disabled = true;
+    updateResendTxt();
+    if (resendTimer) clearInterval(resendTimer);
+    resendTimer = setInterval(function () {
+      resendLeft -= 1;
+      updateResendTxt();
+      if (resendLeft <= 0) {
+        clearInterval(resendTimer);
+        resendTimer = null;
+        resendBtn.disabled = false;
+        resendTxt.textContent = '';
+        resendBtn.textContent = MU88.t('otpResend');
+      }
+    }, 1000);
+  }
+
+  function updateResendTxt() {
+    resendTxt.textContent = MU88.t('otpResendIn', { sec: resendLeft });
+    resendBtn.textContent = '';
+  }
+
+  function openOtp() {
+    otpInput.value = '';
+    otpError.classList.remove('show');
+    backdrop.classList.add('show');
+    startResendCountdown();
+    otpInput.focus();
+  }
+
+  resendBtn.addEventListener('click', function () {
+    /* TODO(BE): ask the server to issue a new code; old code becomes invalid */
+    startResendCountdown();
+  });
+
+  document.getElementById('otp-cancel').addEventListener('click', function () {
+    backdrop.classList.remove('show');
+    if (resendTimer) clearInterval(resendTimer);
+  });
+
+  function verify() {
+    var code = otpInput.value.trim();
+    if (code !== OTP_DEMO) {
+      otpError.textContent = MU88.t('badOtp');
+      otpError.classList.add('show');
+      return;
+    }
+    if (resendTimer) clearInterval(resendTimer);
+    /* TODO(BE): POST /api/auth/register; password is hashed server-side,
+     * never stored in plain text. */
+    try {
+      localStorage.setItem('mu88-registered', JSON.stringify({
+        name: name.value.trim(), email: email.value.trim().toLowerCase()
+      }));
+    } catch (e) {}
+    backdrop.classList.remove('show');
+    window.location.href = 'login.html';
+  }
+
+  document.getElementById('otp-verify').addEventListener('click', verify);
+  otpInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') verify(); });
+})();
+</script>
+</body>
+</html>
