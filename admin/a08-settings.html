@@ -27,14 +27,30 @@
       </div>
       <div class="settings-row">
         <span class="label">Language:</span>
-        <input class="a-input" type="text" value="English ▼">
+        <select class="lang-select" data-i18n-select aria-label="Language"></select>
+      </div>
+      <div class="settings-row">
+        <span class="label">Password:</span>
+        <button class="a-btn-green" type="button" id="change-pw">Change Password</button>
       </div>
       <div class="settings-save-row">
-        <button class="a-btn-green" type="button">Save Changes</button>
+        <button class="a-btn-green" type="button" id="save-changes">Save Changes</button>
       </div>
     </div>
   </main>
 </div>
-<script src="../assets/js/demo.js"></script>
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/demo.js?v=3"></script>
+<script>
+  MU88.bindLangSelects();
+  MU88.applyLang();
+  /* TODO(BE): persist profile + language; verify current password and update
+   * the password hash in the database. */
+  document.getElementById('change-pw').addEventListener('click', function () {
+    MU88.openChangePassword(function (cur) {
+      return cur === MU88.DEMO_PW ? null : 'curPwWrong';
+    });
+  });
+</script>
 </body>
 </html>
