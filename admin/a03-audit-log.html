@@ -3,29 +3,34 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A-03 Audit Log – MU88 Parcel</title>
+<title>A-02 Reports &amp; Logs – MU88 Parcel</title>
 <link rel="stylesheet" href="../assets/css/common.css">
 </head>
 <body>
 <div class="app admin">
   <main class="admin-main">
-    <a class="admin-back" href="a02-reports-logs.html">← Back</a>
-    <h1 class="admin-title">Audit Log</h1>
+    <a class="admin-back" href="../login.html">← Back</a>
+    <h1 class="admin-title">Reports &amp; Logs</h1>
 
     <div class="filter-row">
-      <span class="filter-cell">Data Range</span>
-      <span class="filter-cell">Actor</span>
-      <span class="filter-cell">Action Type</span>
-      <button class="filter-cell a-btn-purple" type="button" style="border:0;">Search</button>
+      <a class="filter-cell" href="a06-slot-management.html">Slot Management</a>
+      <a class="filter-cell" href="a07-shelf-management.html">Shelf Management</a>
+      <a class="filter-cell" href="a08-settings.html">Settings</a>
     </div>
 
-    <div class="log-box">Log entries will appear here.</div>
+    <div class="filter-row">
+      <a class="filter-cell active" href="a03-audit-log.html">Audit Log</a>
+      <a class="filter-cell" href="a04-daily-summary.html">Daily Summary</a>
+      <a class="filter-cell" href="a05-performance-metrics.html">Performance Metrics</a>
+    </div>
+
+    <div class="log-box bordered">Log entries will appear here.</div>
 
     <div class="export-row">
       <button class="a-btn-green" type="button">Export CSV</button>
     </div>
   </main>
 </div>
-<script src="../assets/js/demo.js"></script>
+<script src="../assets/js/demo.js?v=3"></script>
 </body>
 </html>
