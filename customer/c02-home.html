@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C-02 Home – MU88 Parcel</title>
+<link rel="stylesheet" href="../assets/css/common.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <span class="logo">MU88 PARCEL</span>
+    <a class="menu-link" href="#">Menu</a>
+  </header>
+  <main>
+    <h1 class="page-title">Welcome back, Student</h1>
+    <p>Your Parcel Dashboard</p>
+
+    <h2 class="section">My Parcels Overview</h2>
+    <p>You have 2 parcels waiting for pickup.</p>
+    <a class="btn" href="c03-my-parcels.html">View All Parcels</a>
+
+    <h2 class="section">Upcoming Booking</h2>
+    <p>Your next pickup slot: 12 Oct, 14:00</p>
+    <a class="btn" href="c14-manage-booking.html">Manage Booking</a>
+
+    <h2 class="section">Quick Action</h2>
+    <p>Register your tracking number here</p>
+    <a class="btn" href="c05-register-tracking.html">Register Tracking Number</a>
+
+    <h2 class="section">Notifications</h2>
+    <p>You have new notifications.</p>
+    <a class="btn btn-with-dot" href="c10-notifications.html">View Notifications <span class="dot"></span></a>
+
+    <div class="bottom-lang">Language
+      <select class="lang-select" data-i18n-select aria-label="Language"></select>
+    </div>
+  </main>
+  <footer>MU88 Parcel Service</footer>
+</div>
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/demo.js?v=3"></script>
+<script src="../assets/js/customer-menu.js"></script>
+<script>MU88.bindLangSelects(); MU88.applyLang();</script>
+</body>
+</html>
