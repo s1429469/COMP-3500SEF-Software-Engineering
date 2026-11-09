@@ -10,20 +10,101 @@
 <div class="app admin">
   <main class="admin-main">
     <a class="admin-back" href="a02-reports-logs.html">← Back</a>
+    <h1 class="admin-title align-left" style="margin:0 0 30px;">Shelf Management</h1>
 
-    <div class="admin-head-row">
-      <h1 class="admin-title align-left" style="margin:0;">Shelf Management</h1>
-      <button class="a-btn-green" type="button">+ Add Slot</button>
-    </div>
+    <div class="intake-card">
+      <h2>Shelf Layout</h2>
+      <p class="muted shelf-note">Letters run horizontally and numbers run vertically. Shelf locations are generated automatically in A-01 format.</p>
 
-    <div class="admin-table">
-      <div class="table-bar header">Location | Capacity | Current | Status | Actions</div>
-      <div class="table-bar">A-1-01 | 20 | 12 | Available | Edit/Delete</div>
-      <div class="table-bar">A-1-02 | 20 | 20 | Available | Edit/Delete</div>
-      <div class="table-bar">B-1-01 | 20 | 0 | Empty | Edit/Delete</div>
+      <div class="shelf-config-row">
+        <span>Columns (A–Z)</span>
+        <select id="cfg-cols"></select>
+        <span>Rows (1–9)</span>
+        <select id="cfg-rows"></select>
+        <button class="a-btn-green" type="button" id="generate">Generate Shelves</button>
+      </div>
+      <p class="shelf-status-msg" id="gen-msg" style="display:none;">Shelf layout updated.</p>
+
+      <div id="admin-grid"></div>
+      <p class="shelf-note" style="margin-top:14px;">Click a location to block or re-open it. Staff sees the same layout on the Check-in page.</p>
     </div>
   </main>
 </div>
-<script src="../assets/js/demo.js"></script>
+
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/grid-picker.js"></script>
+<script src="../assets/js/demo.js?v=3"></script>
+<script>
+(function () {
+  /* Columns A.. (letter count), Rows 1..9 (number count) */
+  var layout = MU88.loadShelfLayout() || { cols: 6, rows: 5, occupied: ['A-01', 'C-03', 'F-05'] };
+  /* physical inventory demo: which shelves hold a parcel (occupied) vs admin-blocked */
+  var blocked = [];
+  try { blocked = JSON.parse(localStorage.getItem('mu88-shelf-blocked') || '[]'); } catch (e) {}
+
+  var colsSel = document.getElementById('cfg-cols');
+  var rowsSel = document.getElementById('cfg-rows');
+  var genMsg = document.getElementById('gen-msg');
+  var gridHost = document.getElementById('admin-grid');
+  var grid = null;
+
+  for (var c = 1; c <= 26; c++) {
+    var o = document.createElement('option');
+    var endL = String.fromCharCode(64 + c);
+    o.value = c;
+    o.textContent = (c === 1 ? 'A' : 'A–' + endL);
+    colsSel.appendChild(o);
+  }
+  for (var r = 1; r <= 9; r++) {
+    var o2 = document.createElement('option');
+    o2.value = r;
+    o2.textContent = (r === 1 ? '1' : '1–' + r);
+    rowsSel.appendChild(o2);
+  }
+  colsSel.value = layout.cols;
+  rowsSel.value = layout.rows;
+
+  function draw() {
+    gridHost.innerHTML = '';
+    grid = MU88.renderShelfGrid(gridHost, {
+      cols: layout.cols,
+      rows: layout.rows,
+      occupied: layout.occupied,
+      mode: 'block',
+      legendOccupied: 'Occupied',
+      legendAvailable: 'Available',
+      onSelect: function (code, nowOccupied) {
+        /* TODO(BE): persist blocked/free through the shelf API (FR-21);
+         * customers and staff see the update after sync. */
+        if (nowOccupied) {
+          if (blocked.indexOf(code) === -1) blocked.push(code);
+        } else {
+          blocked = blocked.filter(function (b) { return b !== code; });
+        }
+        try { localStorage.setItem('mu88-shelf-blocked', JSON.stringify(blocked)); } catch (e) {}
+      }
+    });
+  }
+
+  document.getElementById('generate').addEventListener('click', function () {
+    var newCols = parseInt(colsSel.value, 10);
+    var newRows = parseInt(rowsSel.value, 10);
+    /* keep occupancy that still fits the new grid */
+    layout.occupied = layout.occupied.filter(function (code) {
+      var col = code.charCodeAt(0) - 65;
+      var row = parseInt(code.slice(2), 10);
+      return col < newCols && row <= newRows;
+    });
+    layout.cols = newCols;
+    layout.rows = newRows;
+    MU88.saveShelfLayout(layout);
+    genMsg.style.display = 'block';
+    draw();
+    setTimeout(function () { genMsg.style.display = 'none'; }, 2500);
+  });
+
+  draw();
+})();
+</script>
 </body>
 </html>
