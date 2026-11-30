@@ -1,0 +1,17 @@
+spring:
+  datasource:
+    url: ${MU88_DB_URL}
+    username: ${MU88_DB_USERNAME}
+    password: ${MU88_DB_PASSWORD}
+    driver-class-name: oracle.jdbc.OracleDriver
+    hikari:
+      connection-timeout: 5000
+      maximum-pool-size: 5
+      connection-init-sql: "ALTER SESSION SET TIME_ZONE = '${MU88_DB_TIME_ZONE:+08:00}'"
+      data-source-properties:
+        oracle.net.CONNECT_TIMEOUT: 5000
+        oracle.jdbc.ReadTimeout: 5000
+
+mu88:
+  jobs:
+    enabled: true
