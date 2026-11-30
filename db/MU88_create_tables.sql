@@ -90,7 +90,7 @@ CREATE TABLE PARCEL (
     customerId     NUMBER,
     shelfId        NUMBER,
     bookingId      NUMBER,
-    CONSTRAINT fk_parcel_customer FOREIGN KEY (customerId) REFERENCES CUSTOMER(customerId);
+    CONSTRAINT fk_parcel_customer FOREIGN KEY (customerId) REFERENCES CUSTOMER(customerId),
     CONSTRAINT fk_parcel_shelf FOREIGN KEY (shelfId) REFERENCES SHELF(shelfId),
     CONSTRAINT fk_parcel_booking FOREIGN KEY (bookingId) REFERENCES BOOKING(bookingId)
 );
