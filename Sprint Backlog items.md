@@ -38,7 +38,7 @@
 
 | Sprint   |  Analysis Task  |                        Tasks                     |      Owner      | Status | Estimated effort |
 |----------|-----------------|--------------------------------------------------|-----------------|--------|------------------|
-| Sprint 4 | Testing         | Integration testing and bug fixing               | [LI Lili][CHEN QIAOQIN]       | To Do  |                  |
+| Sprint 4 | Testing         | Integration testing and bug fixing               | [LI Lili][CHEN QIAOQIN]       | Done  |      5h            |
 | Sprint 4 | Evolution       | Write software evolution section                 | [member]        | To Do  |                  |
 | Sprint 4 | Documentation   | Prepare final report                             | [member]        | To Do  |                  |
-| Sprint 4 | Documentation   | Prepare presentation slides                      | [member]        | To Do  |                  |
+| Sprint 4 | Documentation   | Prepare presentation slides                      | [LI Lili(2h)]        | Done  |                  |
