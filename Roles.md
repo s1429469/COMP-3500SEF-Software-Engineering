@@ -8,7 +8,7 @@
 | ChenSiWei    | UI/UX Design                           | Class Diagram, Sequence Diagram, User Flow, prototype                                      |
 | Chau Wai Ming     | UI/UX Design                           | Class Diagram, Sequence Diagram, User Flow, prototype                                      |
 | CHEN QIAOQIN   | Frontend Developer                     | HTML / CSS / JS, frontend implementation, UI screenshots                                   |
-| CAI JIAYU     | Backend Developer                      | Spring Boot + Java, API development, API documentation                                     |
+| CAI JIAYU     | Backend Developer                      | Spring Boot + Java, API development, API documentation，Public network deployment ，Business Process Implementation                                   |
 | LI Lili           | Testing                                | Test cases, testing document, bug reporting                                                |
 | Zhang Yiteng     | Software Evolution & Documentation     | Limitations, future improvements, report formatting                                        |
 
