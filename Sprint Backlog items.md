@@ -28,9 +28,9 @@
 | Sprint   |  Analysis Task  |                        Tasks                     |      Owner      | Status | Estimated effort |
 |----------|-----------------|--------------------------------------------------|-----------------|--------|------------------|
 | Sprint 3 | Implementation  | Implement pickup appointment feature             | [CHEN QIAOQIN，CAIJIAYU]        | Done  |      1h            |
-| Sprint 3 | Implementation  | Build pickup appointment page                    | [CHEN QIAOQIN]        | Done  |       3h           |
-| Sprint 3 | Implementation  | Implement pickup verification                    | [CHEN QIAOQIN]        | Done  |       1h           |
-| Sprint 3 | Implementation  | Add confetti celebration animation               | [CHEN QIAOQIN]        | Done  |       2h          |
+| Sprint 3 | Implementation  | Build pickup appointment page                    | [CHEN QIAOQIN，CAIJIAYU]        | Done  |       3h           |
+| Sprint 3 | Implementation  | Implement pickup verification                    | [CHEN QIAOQIN，CAIJIAYU]        | Done  |       1h           |
+| Sprint 3 | Implementation  | Add confetti celebration animation               | [CHEN QIAOQIN，CAIJIAYU]        | Done  |       2h          |
 | Sprint 3 | Documentation   | Write API documentation                          | [CAI Jiayu]        | To Do  |                  |
 | Sprint 3 | Testing         | Prepare testing document                         | [LI Lili]        | Done   |     5h             |
 
