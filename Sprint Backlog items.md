@@ -17,21 +17,21 @@
 | Sprint   |  Analysis Task  |                        Tasks                     |      Owner      | Status | Estimated effort |
 |----------|-----------------|--------------------------------------------------|-----------------|--------|------------------|
 | Sprint 2 | Software Design | Create Prototype                                 | [Chau Wai Ming, ChenSiWei]        | To Do  |                  |
-| Sprint 2 | Implementation  | Implement user login and registration            | [CHEN QIAOQIN，CAIJIAYU]        | Done  |      2h            |
-| Sprint 2 | Implementation  | Develop "My Parcels" page                        | [CHEN QIAOQIN，CAIJIAYU]        | Done  |      2h           |
-| Sprint 2 | Implementation  | Implement parcel inbound registration            | [CAI Jiayu]        | Done  |                  |
-| Sprint 2 | Implementation  | Build supervisor dashboard                       | [CHEN QIAOQIN，CAIJIAYU]        | Done  |      1h            |
+| Sprint 2 | Implementation  | Implement user login and registration            | [CHEN QIAOQIN，CAIJIAYU]        | Done  |      2h，2h            |
+| Sprint 2 | Implementation  | Develop "My Parcels" page                        | [CHEN QIAOQIN，CAIJIAYU]        | Done  |      2h,3h           |
+| Sprint 2 | Implementation  | Implement parcel inbound registration            | [CAI Jiayu]        | Done  |                  |3h
+| Sprint 2 | Implementation  | Build supervisor dashboard                       | [CHEN QIAOQIN，CAIJIAYU]        | Done  |      1h,2h            |
 | Sprint 2 | Testing         | Write test cases for login and parcel query      | [LI Lili]        | Done  |       5h           |
 
 ## Sprint 3 (Oct 23 - Nov 6)
 
 | Sprint   |  Analysis Task  |                        Tasks                     |      Owner      | Status | Estimated effort |
 |----------|-----------------|--------------------------------------------------|-----------------|--------|------------------|
-| Sprint 3 | Implementation  | Implement pickup appointment feature             | [CHEN QIAOQIN，CAIJIAYU]        | Done  |      1h            |
-| Sprint 3 | Implementation  | Build pickup appointment page                    | [CHEN QIAOQIN，CAIJIAYU]        | Done  |       3h           |
-| Sprint 3 | Implementation  | Implement pickup verification                    | [CHEN QIAOQIN，CAIJIAYU]        | Done  |       1h           |
-| Sprint 3 | Implementation  | Add confetti celebration animation               | [CHEN QIAOQIN，CAIJIAYU]        | Done  |       2h          |
-| Sprint 3 | Documentation   | Write API documentation                          | [CAI Jiayu]        | Done  |                  |
+| Sprint 3 | Implementation  | Implement pickup appointment feature             | [CHEN QIAOQIN，CAIJIAYU]        | Done  |      1h ,1h           |
+| Sprint 3 | Implementation  | Build pickup appointment page                    | [CHEN QIAOQIN，CAIJIAYU]        | Done  |       3h ,3h          |
+| Sprint 3 | Implementation  | Implement pickup verification                    | [CHEN QIAOQIN，CAIJIAYU]        | Done  |       1h ,5h          |
+| Sprint 3 | Implementation  | Add confetti celebration animation               | [CHEN QIAOQIN]        | Done  |       2h          |
+| Sprint 3 | Documentation   | Write API documentation                          | [CAI Jiayu]        | Done  |      1h           |
 | Sprint 3 | Testing         | Prepare testing document                         | [LI Lili]        | Done   |     5h             |
 
 ## Sprint 4 (Nov 7 - Nov 21)
