@@ -8,7 +8,7 @@
 | Sprint 1 | Software Design | Create Class Diagram                             | [ChenSiWei]        | To Do  |                  |
 | Sprint 1 | Software Design | Create User Flow and Sequence Diagram            | [Chau Wai Ming]        | To Do  |                  |
 | Sprint 1 |     Database    | Design ER diagram and create tables in Oracle    | [Chen Wong Wai] | To Do  |                  |
-| Sprint 1 |  Implementation | Set up Spring Boot project structure             | [CAI Jiayu]        | To Do  |                  |
+| Sprint 1 |  Implementation | Set up Spring Boot project structure             | [CAI Jiayu]        | Done  |                  |
 | Sprint 1 |  Implementation | Build frontend page skeleton (HTML/CSS/JS)       | [CHEN Qiaoqin, CAI Jiayu]        | Done  |                  |
 | Sprint 1 |  Documentation  | Set up GitHub repository and Google Doc          | [Chen Wong Wai] | Done   |     0.5h         |
 
