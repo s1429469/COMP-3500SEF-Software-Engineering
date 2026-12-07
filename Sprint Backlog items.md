@@ -19,7 +19,7 @@
 | Sprint 2 | Software Design | Create Prototype                                 | [Chau Wai Ming, ChenSiWei]        | To Do  |                  |
 | Sprint 2 | Implementation  | Implement user login and registration            | [CHEN QIAOQIN，CAIJIAYU]        | Done  |      2h，2h            |
 | Sprint 2 | Implementation  | Develop "My Parcels" page                        | [CHEN QIAOQIN，CAIJIAYU]        | Done  |      2h,3h           |
-| Sprint 2 | Implementation  | Implement parcel inbound registration            | [CAI Jiayu]        | Done  |                  |3h
+| Sprint 2 | Implementation  | Implement parcel inbound registration            | [CAI Jiayu]        | Done  |        3h          |
 | Sprint 2 | Implementation  | Build supervisor dashboard                       | [CHEN QIAOQIN，CAIJIAYU]        | Done  |      1h,2h            |
 | Sprint 2 | Testing         | Write test cases for login and parcel query      | [LI Lili]        | Done  |       5h           |
 
